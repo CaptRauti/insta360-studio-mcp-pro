@@ -21,7 +21,9 @@
 //     exportType        = 1  ExportType enum
 //     videoExportParam  = 2  repeated LocalVideoExportParam
 //     imageExportParam  = 3  LocalImageExportParam
-//     videoFxZOrder     = 4  repeated LocalVideoFxZOrder
+//     videoFxZOrder     = 4  REPEATED — removed from the descriptor in 6.1.1
+//       (measured 2026-12-09: requests carrying field4 render byte-identical to
+//       the same request without it, three runs; the field is sent but not read)
 //   }
 //   LocalImageExportParam {
 //     starTrailType = 1, sourceGroup = 2, view_mode = 3, stitching = 5, ...
@@ -292,15 +294,28 @@ export function buildFlatLogoInfo({ flatLogoPath = "", flatLogoTransparency = 0,
 }
 
 /**
- * LocalVideoExportParam — 36 fields recovered from the descriptor.
- * Field numbers: stitch_type=10, enable_image_fusion=11, enable_gpx_export=12,
- * stab_level=15, stab_type=16, enable_stab=22, ...
+ * LocalVideoExportParam — 37 fields, numbering per the 6.1.1 descriptor
+ * (research/proto_catalog.json, ExportParams.proto; re-measured 2026-12-09).
+ * Changed vs the 6.0.9-era code: isImageFootage is NEW at 5 (bool), clipIndex
+ * moved 7 -> 8, enableDirectionLock 17 -> 18, propellerGuardStatus 27 -> 30.
+ * Field numbers per descriptor: enableDeflicker=1, enableApmp=2, timeCode=3,
+ * isCloudFootage=4, isImageFootage=5, cloudMediaInfoJson=6, cloudPreviewUrl=7,
+ * clipIndex=8, loopVideoJsonContent=9, srcTotalDurationMs=10, stitch_type=11,
+ * enable_image_fusion=12, enable_gpx_export=13, logo_info=14, dewarp_type=15,
+ * stab_level=16, stab_type=17, enable_direction_lock=18, enable_pano_fpv=19,
+ * enable_immersion=20, enable_head_track=21, enable_camera_move=22,
+ * enable_stab=23, dashboard_extra=24, enable_flat_logo=25, flat_logo_info=26,
+ * real_userrotationdegree=27, propeller_guard_status=28, enable_cold_shoe=29,
+ * enable_cooling_shell=30, cloud_still_quat_path=31, cloud_immersion_quat_path=32,
+ * screenshot_target_time_ms=33, photo_group_type=34,
+ * enable_bottom_stitching_optimize=35, accessory_type=36, custom_blend_angle=37.
  */
 export function buildLocalVideoExportParam({
   enableDeflicker = false,
   enableApmp = false,
   timeCode = "",
   isCloudFootage = false,
+  isImageFootage = false,
   cloudMediaInfoJson = "",
   cloudPreviewUrl = "",
   clipIndex = 0,
@@ -339,38 +354,39 @@ export function buildLocalVideoExportParam({
   if (enableApmp) parts.push(fieldBool(2, true));
   if (timeCode) parts.push(fieldString(3, timeCode));
   if (isCloudFootage) parts.push(fieldBool(4, true));
-  if (cloudMediaInfoJson) parts.push(fieldString(5, cloudMediaInfoJson));
-  if (cloudPreviewUrl) parts.push(fieldString(6, cloudPreviewUrl));
-  if (clipIndex) parts.push(fieldInt(7, clipIndex));
-  for (const s of loopVideoJsonContent) parts.push(fieldString(8, s));
-  if (srcTotalDurationMs) parts.push(fieldDouble(9, srcTotalDurationMs));
-  if (stitchType) parts.push(fieldInt(10, stitchType));
-  if (enableImageFusion) parts.push(fieldBool(11, true));
-  if (enableGpxExport) parts.push(fieldBool(12, true));
-  if (logoInfo) parts.push(fieldBytes(13, logoInfo));
-  if (dewarpType !== null) parts.push(fieldInt(14, dewarpType));
-  if (stabLevel !== null) parts.push(fieldInt(15, stabLevel));
-  if (stabType) parts.push(fieldInt(16, stabType));
-  if (enableDirectionLock) parts.push(fieldBool(17, true));
-  if (enablePanoFpv) parts.push(fieldBool(18, true));
-  if (enableImmersion) parts.push(fieldBool(19, true));
-  if (enableHeadTrack) parts.push(fieldBool(20, true));
-  if (enableCameraMove) parts.push(fieldBool(21, true));
-  if (enableStab) parts.push(fieldBool(22, true));
-  if (dashboardExtra) parts.push(fieldBytes(23, dashboardExtra));
-  if (enableFlatLogo) parts.push(fieldBool(24, true));
-  if (flatLogoInfo) parts.push(fieldBytes(25, flatLogoInfo));
-  if (realUserRotationDegree) parts.push(fieldInt(26, realUserRotationDegree));
-  if (propellerGuardStatus) parts.push(fieldInt(27, propellerGuardStatus));
-  if (enableColdShoe) parts.push(fieldBool(28, true));
-  if (enableCoolingShell) parts.push(fieldBool(29, true));
-  if (cloudStillQuatPath) parts.push(fieldString(30, cloudStillQuatPath));
-  if (cloudImmersionQuatPath) parts.push(fieldString(31, cloudImmersionQuatPath));
-  if (screenshotTargetTimeMs) parts.push(fieldDouble(32, screenshotTargetTimeMs));
-  if (photoGroupType) parts.push(fieldInt(33, photoGroupType));
-  if (enableBottomStitchingOptimize) parts.push(fieldBool(34, true));
-  if (accessoryType) parts.push(fieldInt(35, accessoryType));
-  if (customBlendAngle) parts.push(fieldFloat(36, customBlendAngle));
+  if (isImageFootage) parts.push(fieldBool(5, true));
+  if (cloudMediaInfoJson) parts.push(fieldString(6, cloudMediaInfoJson));
+  if (cloudPreviewUrl) parts.push(fieldString(7, cloudPreviewUrl));
+  if (clipIndex) parts.push(fieldInt(8, clipIndex));
+  for (const s of loopVideoJsonContent) parts.push(fieldString(9, s));
+  if (srcTotalDurationMs) parts.push(fieldDouble(10, srcTotalDurationMs));
+  if (stitchType) parts.push(fieldInt(11, stitchType));
+  if (enableImageFusion) parts.push(fieldBool(12, true));
+  if (enableGpxExport) parts.push(fieldBool(13, true));
+  if (logoInfo) parts.push(fieldBytes(14, logoInfo));
+  if (dewarpType !== null) parts.push(fieldInt(15, dewarpType));
+  if (stabLevel !== null) parts.push(fieldInt(16, stabLevel));
+  if (stabType) parts.push(fieldInt(17, stabType));
+  if (enableDirectionLock) parts.push(fieldBool(18, true));
+  if (enablePanoFpv) parts.push(fieldBool(19, true));
+  if (enableImmersion) parts.push(fieldBool(20, true));
+  if (enableHeadTrack) parts.push(fieldBool(21, true));
+  if (enableCameraMove) parts.push(fieldBool(22, true));
+  if (enableStab) parts.push(fieldBool(23, true));
+  if (dashboardExtra) parts.push(fieldBytes(24, dashboardExtra));
+  if (enableFlatLogo) parts.push(fieldBool(25, true));
+  if (flatLogoInfo) parts.push(fieldBytes(26, flatLogoInfo));
+  if (realUserRotationDegree) parts.push(fieldInt(27, realUserRotationDegree));
+  if (propellerGuardStatus) parts.push(fieldInt(28, propellerGuardStatus));
+  if (enableColdShoe) parts.push(fieldBool(29, true));
+  if (enableCoolingShell) parts.push(fieldBool(30, true));
+  if (cloudStillQuatPath) parts.push(fieldString(31, cloudStillQuatPath));
+  if (cloudImmersionQuatPath) parts.push(fieldString(32, cloudImmersionQuatPath));
+  if (screenshotTargetTimeMs) parts.push(fieldDouble(33, screenshotTargetTimeMs));
+  if (photoGroupType) parts.push(fieldInt(34, photoGroupType));
+  if (enableBottomStitchingOptimize) parts.push(fieldBool(35, true));
+  if (accessoryType) parts.push(fieldInt(36, accessoryType));
+  if (customBlendAngle) parts.push(fieldFloat(37, customBlendAngle));
   return Buffer.concat(parts);
 }
 

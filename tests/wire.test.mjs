@@ -57,11 +57,13 @@ test("ExportHeader carries taskId, exportName and savePath", () => {
 });
 
 test("LocalVideoExportParam keeps the descriptor field numbers", () => {
-  const v = buildLocalVideoExportParam({ stitchType: 2, enableStab: true, enableImageFusion: true });
+  const v = buildLocalVideoExportParam({ stitchType: 2, enableStab: true, enableImageFusion: true, isImageFootage: true, clipIndex: 1 });
   const out = decodeMessage(v);
-  assert.equal(out[10], 2, "stitchType is field 10");
-  assert.equal(out[22], 1, "enableStab is field 22");
-  assert.equal(out[11], 1, "enableImageFusion is field 11");
+  assert.equal(out[11], 2, "stitchType is field 11 (6.1.1 numbering; was 10)");
+  assert.equal(out[23], 1, "enableStab is field 23 (was 22)");
+  assert.equal(out[12], 1, "enableImageFusion is field 12 (was 11)");
+  assert.equal(out[5], 1, "isImageFootage is field 5 — new bool in 6.1.1");
+  assert.equal(out[8], 1, "clipIndex is field 8 (was 7)");
 });
 
 test("LocalExtraParams nests the video params under field 2", () => {
@@ -70,7 +72,7 @@ test("LocalExtraParams nests the video params under field 2", () => {
   const out = decodeMessage(outer);
   assert.equal(out[1], 2, "exportType is field 1");
   const nested = decodeMessage(out[2]);
-  assert.equal(nested[10], 1, "stitchType is field 10 inside the video param");
+  assert.equal(nested[11], 1, "stitchType is field 11 inside the video param");
 });
 
 test("ExportParams nests header and extra params; source group sits in imageExportParam", () => {
