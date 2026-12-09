@@ -14,7 +14,8 @@ DEFAULT_DIR = os.path.expandvars(
     r"%LOCALAPPDATA%\Insta360\Apps\Insta360 Studio\current"
 )
 HEADER = bytes.fromhex("cd013a985f5beca1bcc1ca036aa5d1a0")
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC = bytes.fromhex("bf08ac29")   # <= 6.0.9; 6.0.10 on use bf08af29 (measured 2026-12-09)
+MAGIC_NEW = bytes.fromhex("bf08af29")
 EXT = (".exe", ".dll", ".so", ".node", ".js", ".py", ".dylib")
 MAX_MB = 400
 
@@ -62,7 +63,7 @@ def main():
             if not name.lower().endswith(EXT):
                 continue
             path = os.path.join(dirpath, name)
-            hits = scan(path, [("HEADER", HEADER), ("MAGIC", MAGIC)])
+            hits = scan(path, [("HEADER", HEADER), ("MAGIC", MAGIC_NEW)])
             if not hits:
                 continue
             total += len(hits)

@@ -15,7 +15,9 @@
 //     setup\Setup Log <date> #NNN\  Inno Setup install history     PLAIN
 //
 // The encrypted files share a constant 16-byte container header
-// (cd013a985f5beca1bcc1ca036aa5d1a0) and carry 0xbf08ac29 frame magic. They are
+// (cd013a985f5beca1bcc1ca036aa5d1a0); their frame magic is bf08af29 from 6.0.10
+// on (measured 2026-12-09; up to 6.0.9 it was bf08ac29 — both are accepted).
+// They are
 // readable again: the payload is a file-offset XOR keystream, recovered and
 // verified against the file name on every read — see src/log-decrypt.mjs for
 // the format and the provenance of the key. Read tools decrypt transparently
@@ -40,8 +42,10 @@ import { KEYSTREAM_SOURCE, decryptLog, verifyKeystream } from "./log-decrypt.mjs
 
 /** Encrypted-container header shared by every opaque Studio log. */
 export const ENCRYPTED_HEADER = Buffer.from("cd013a985f5beca1bcc1ca036aa5d1a0", "hex");
-/** Frame magic that appears inside those containers. */
-export const FRAME_MAGIC = Buffer.from("bf08ac29", "hex");
+/** Frame magic that appears inside those containers (current, 6.0.10 on — measured
+ *  2026-12-09). The predecessor bf08ac29 (≤ 6.0.9) is kept as FRAME_MAGIC_OLD. */
+export const FRAME_MAGIC = Buffer.from("bf08af29", "hex");
+export const FRAME_MAGIC_OLD = Buffer.from("bf08ac29", "hex");
 
 /** Readable log areas under log\ (studio/detector/setup/quick_look). */
 export const LOG_AREAS = ["studio", "detector", "quick_look", "setup"];
@@ -204,7 +208,7 @@ export async function describeLogFile(file) {
       const first = check.lines.find((l) => l.trim());
       entry.preview = first ? first.slice(0, 160) : null;
     } else {
-      entry.note = `encrypted Studio container (magic bf08ac29) — ${check.reason}`;
+      entry.note = `encrypted Studio container (magic bf08af29, ≤6.0.9: bf08ac29) — ${check.reason}`;
     }
     return entry;
   }

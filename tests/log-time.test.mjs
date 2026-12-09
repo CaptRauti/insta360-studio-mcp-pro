@@ -10,7 +10,7 @@ import path from "node:path";
 import { KEYSTREAM } from "../src/log-decrypt.mjs";
 import { ENCRYPTED_HEADER, classifyLagDump, fileTimeline, readLogWindow, sessionStart } from "../src/logs.mjs";
 
-const FRAME_MAGIC = Buffer.from("bf08ac29", "hex");
+const FRAME_MAGIC = Buffer.from("bf08af29", "hex"); // current layout (6.0.10 on, measured 2026-12-09)
 
 /** A container holding exactly these lines, encrypted with the shipped stream. */
 function container(pid, lines) {

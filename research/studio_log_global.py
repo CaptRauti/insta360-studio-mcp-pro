@@ -4,7 +4,8 @@
 Findings behind this tool (measured 2026-11-24, Studio 6.0.9):
 
 1. Container: 16-byte file header cd013a985f5beca1bcc1ca036aa5d1a0, then
-   [u32le length][bf08ac29][length bytes] frames.
+   [u32le length][bf08af29][length bytes] frames — measured 2026-12-09 on 6.1.1
+   and 6.0.10; <= 6.0.9 the magic was bf08ac29, so the tool accepts both).
 2. Every frame of a file is XORed with the SAME keystream -> C_i[j] = P_i[j]^K[j].
 3. The keystream is IDENTICAL in every Studio log file. Across 126 files spanning
    2026-11-21..24 the columns at the literal header characters are byte-identical

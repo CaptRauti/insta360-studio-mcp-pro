@@ -3,7 +3,7 @@
 
 Container (measured 2026-11-24, Studio 6.0.9):
     file header 16 bytes cd013a985f5beca1bcc1ca036aa5d1a0
-    then frames: [u32le length][bf08ac29][length bytes]
+    then frames: [u32le length][bf08af29][length bytes]  (6.0.10 on; bf08ac29 <= 6.0.9)
 
 Every frame is enciphered with the SAME keystream -- the XOR of two frames is
 mostly zeros over a long run -- i.e. a many-time pad:

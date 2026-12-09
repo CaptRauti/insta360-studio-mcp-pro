@@ -16,7 +16,8 @@ import struct
 import sys
 import zlib
 
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC = bytes.fromhex("bf08ac29")   # <= 6.0.9; 6.0.10 on use bf08af29 (measured 2026-12-09)
+MAGIC_NEW = bytes.fromhex("bf08af29")
 
 
 def frames(data):
@@ -24,7 +25,7 @@ def frames(data):
     pos = 16  # skip container header
     while pos + 8 <= len(data):
         (length,) = struct.unpack_from("<I", data, pos)
-        if data[pos + 4:pos + 8] != MAGIC:
+        if data[pos + 4:pos + 8] != MAGIC_NEW:
             pos += 1
             continue
         payload = data[pos + 8:pos + 8 + length]

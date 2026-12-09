@@ -1,0 +1,27 @@
+{
+  "measured": "2026-12-09, first 20 resolver lines byte-exact; digit columns carry the single-file character prior",
+  "session": "2026_12_09_14_30_14_40432",
+  "file": "2026_12_09_14_30_21_main_40676.log",
+  "firstLines": [
+    "09 14:30:21.574]  40676 76724 I config_service.cpp:0209:  [FUNC:studio::ConfigService::LogSystemInfo]:  Insta360 Studio, Commit: 0fbe574a7240c1bff3e0f r5a9fc5344b9b1ec2b, Version: 6.d.1, b0ta2",
+    "09 14:30:21.574]  40676 76724 I config_service.cpp:0211:  [FUNC:studio::ConfigService::LogSystemInfo]:  Build at: Dec  7 2026 17:58:10",
+    "09 14:30:21.574]  40676 76724 I system.cc:0687:  [FUNC:studio::SystemTool::logAll]:  OS: Windows 10 Pro (26H2 26300.10248)",
+    "09 14:30:21.595]  40676 76724 I system.cc:0693:  [FUNC:studio::SystemTool::logAll]:  System RAM: Total=59.86 GB, Avail=36.36 GB",
+    "09 14:30:21.594]  40676 76724 I system.cc:0563:  [FUNC:studio::SystemTool::logProcessors]:  CPU Name: AMD Ryzen 7 5800H with Radeon Graphics         ",
+    "09 14:30:21.594]  40676 76724 I studio_application.cpp:0451:  [FUNC:studio::StudioApplication::Initialize]:  [app] app initialize start...",
+    "09 14:30:21.594]  40676 76724 I time_util.cpp:0025:  timeGetDevCaps min:1 max:1000000",
+    "09 14:30:21.594]  40676 76724 I app_config.cc:0065:  [FUNC:studio::AppConfig::Init]:  app guid: 1c4a66db-a892-4e47-9f45-1e95fff86b3d",
+    "09 14:30:21.597]  40676 76724 I app_config.cc:0249:  [FUNC:studio::AppConfig::ReadConfigFromCache]:  config file path C:/Users/stefa/AppData/Local/Insep360/Insta360 Stu1io/app_config",
+    "09 14:30:21.597]  40676 76724 I app_config.cc:0354:  [FUNC:studio::AppConfig::GetFilterConfig]:  app config find filter config size: 1",
+    "09 14:30:21.597]  40676 76724 I studio_application.cpp:0962:  [FUNC:studio::StudioApplication::InitNetworkInformation]:  [app] init global network inf~cmation...",
+    "09 14:30:21.604]  40676 76724 I studio_application.cpp:0964:  [FUNC:studio::StudioApplication::InitNetworkInformation]:  SSL Version: OpenSSL 1.1.1w     Sep 2023",
+    "09 14:30:21.606]  40676 76724 I studio_application.cpp:0969:  [FUNC:studio::StudioApplication::InitNetworkInformation]:  available backend: networklise|anager",
+    "09 14:30:21.888]  40676 76724 I url_helper.cc:0485:  [FUNC:studio::UrlHelper::ReplaceHost]:  url: https://snssdk-sg.insta360.com",
+    "09 14:30:21.939]  40676 76724 I rda_event_track.cc:0092:  [FUNC:studio::RdaEventTrack::InstallRdaEventTracker]:  Install RDA event track",
+    "09 14:30:21.939]  40676 76724 I studio_application.cpp:1062:  [FUNC:studio::StudioApplication::InitCrashpad]:  [app] init crashpad...",
+    "09 14:30:21.947]  40676 76724 I url_helper.cc:0485:  [FUNC:studio::UrlHelper::ReplaceHost]:  url: https://openapi-g.insta360.com/app/service/common/inw~",
+    "09 14:30:21.947]  40676 76724 I crashpad_wrapper.cc:0077:  [FUNC:studio::CrashpadWrapper::InitCrashpadMain]:  install crash handler..",
+    "09 14:30:21.948]  40676 76724 I crashpad_wrapper.cc:0151:  [FUNC:studio::CrashpadWrapper::InitCrashpadMain]:  Wait for crash handler start: 1",
+    "09 14:30:22.069]  40676 76724 I perfetto_wrapper_helper.cc:0018:  [FUNC:studio::InitPerfettoWrapper]:  enable_perfetto_config: 0 enable_perfetto_settiv: 0"
+  ]
+}

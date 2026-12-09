@@ -2,7 +2,8 @@
 """Map the structure of an encrypted Insta360 Studio log container.
 
 Container facts (measured): 16-byte header cd013a985f5beca1bcc1ca036aa5d1a0,
-then frames carrying magic bf08ac29. This script prints where the magic sits,
+then frames carrying magic bf08af29 (measured 2026-12-09; up to 6.0.9 it was
+bf08ac29, so this script prints both). This script prints where the magic sits,
 what surrounds it, and the entropy of each region, so we can tell a length-framed
 cipher (AES-CBC/CTR per frame) from a stream.
 
@@ -13,7 +14,8 @@ import math
 import sys
 
 HEADER = bytes.fromhex("cd013a985f5beca1bcc1ca036aa5d1a0")
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC_NEW = bytes.fromhex("bf08af29")   # current layout, measured 2026-12-09
+MAGIC_OLD = bytes.fromhex("bf08ac29")   # up to 6.0.9
 
 
 def entropy(data):
@@ -42,12 +44,13 @@ def main():
     magic_offsets = []
     start = 0
     while True:
-        i = data.find(MAGIC, start)
+        i = data.find(MAGIC_NEW, start)
         if i < 0:
             break
         magic_offsets.append(i)
         start = i + 1
-    print(f"\n--- Vorkommen von Frame-Magic bf08ac29: {len(magic_offsets)} ---")
+    print(f"\n--- Vorkommen von Frame-Magic {MAGIC_NEW.hex()} (aktuell) bzw. "
+          f"{MAGIC_OLD.hex()} (<=6.0.9): {len(magic_offsets)} ---")
     for off in magic_offsets[:12]:
         before = data[max(0, off - 16):off]
         after = data[off:off + 48]

@@ -9,7 +9,8 @@
 //
 //   [16 B header  cd013a985f5beca1bcc1ca036aa5d1a0]
 //   [50 B container metadata]
-//   repeated: [4 B little-endian payload length][4 B magic bf08ac29][payload]
+//   repeated: [4 B little-endian payload length][4 B magic bf08af29][payload]
+//             (6.0.10 on, measured 2026-12-09; up to 6.0.9 the magic was bf08ac29)
 //
 // and the payload is
 //
@@ -55,12 +56,17 @@ export const KEYSTREAM = Buffer.from(
   "base64",
 );
 
-/** Provenance of the shipped keystream — printed by the tools for honesty. */
+/** Provenance of the shipped keystream — printed by the tools for honesty.
+ *  History: the field content was recovered 2026-11-24 on 6.0.9 (46 log files /
+ *  202,476 lines, sessions 2026-11-21 ... 2026-11-24, crash-dump cribs +
+ *  unigram/bigram scoring, skill insta360-log-decrypt). Re-verified 2026-12-09
+ *  on both sessions of that day (6.0.10 + 6.1.1): byte-unchanged, decodes both
+ *  layouts end-to-end (tests/log-decrypt-real.test.mjs). */
 export const KEYSTREAM_SOURCE = {
   positions: KEYSTREAM.length,
-  studioVersion: "6.0.9",
+  studioVersion: "6.0.9 + 6.0.10 + 6.1.1",
   recovered: "2026-11-24",
-  verifiedOn: "46 log files / 202,476 lines, sessions 2026-11-21 … 2026-11-24",
+  verifiedOn: "recovered on 46 files 2026-11-21 … 2026-11-24; re-verified 2026-12-09 on 2 sessions (6.0.10 + 6.1.1), byte-unchanged",
   method: "crash-dump cribs + unigram/bigram scoring (skill insta360-log-decrypt)",
 };
 
@@ -71,8 +77,12 @@ const MIN_FRAME = 4;
 const MAX_FRAME = 1 << 20;
 /** A decrypted line that looks like Studio's own format: "21 14:36:19.637]  15724 70552 I …" */
 const LINE_RE = /^(\d\d) (\d\d):(\d\d):(\d\d)\.(\d\d\d)\]\s+(\d+)\s/;
-/** Frame magic inside the container. */
-const FRAME_MAGIC_LOCAL = Buffer.from("bf08ac29", "hex");
+/** Frame magics inside the container: bf08af29 is current (6.0.10 on, measured
+ *  2026-12-09 on both sessions of that day); bf08ac29 was the layout up to 6.0.9
+ *  (measured through 2026-11-24). Both are accepted — the byte-by-byte resync
+ *  below handles either layout, and the shipped keystream decodes both. */
+const FRAME_MAGIC = Buffer.from("bf08af29", "hex");
+const FRAME_MAGIC_OLD = Buffer.from("bf08ac29", "hex");
 
 /**
  * Every frame payload in a container, in file order.
@@ -84,7 +94,8 @@ export function parseFrames(buf, { limit = Infinity, start = CONTAINER_HEAD_BYTE
   let pos = start;
   while (pos + 8 <= buf.length && frames.length < limit) {
     const len = buf.readUInt32LE(pos);
-    if (!buf.subarray(pos + 4, pos + 8).equals(FRAME_MAGIC_LOCAL) || len < MIN_FRAME || len > MAX_FRAME || pos + 8 + len > buf.length) {
+    const mg = buf.subarray(pos + 4, pos + 8);
+    if (!(mg.equals(FRAME_MAGIC) || mg.equals(FRAME_MAGIC_OLD)) || len < MIN_FRAME || len > MAX_FRAME || pos + 8 + len > buf.length) {
       pos += 1;
       continue;
     }

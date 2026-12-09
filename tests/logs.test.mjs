@@ -18,6 +18,7 @@ import { after, before, test } from "node:test";
 import {
   ENCRYPTED_HEADER,
   FRAME_MAGIC,
+  FRAME_MAGIC_OLD,
   classifyBuffer,
   grepLogs,
   listCrashDumps,

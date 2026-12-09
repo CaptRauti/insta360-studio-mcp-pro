@@ -22,7 +22,8 @@ import re
 import struct
 import sys
 
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC_NEW = bytes.fromhex("bf08af29")   # current layout, measured 2026-12-09
+MAGIC_OLD = bytes.fromhex("bf08ac29")   # up to 6.0.9
 DIR_RE = re.compile(r"(\d{4})_(\d{2})_(\d{2})_(\d{2})_(\d{2})_(\d{2})")
 
 
@@ -31,7 +32,7 @@ def parse_first(path, n):
     frames, pos = [], 16
     while pos + 8 <= len(data) and len(frames) < n:
         (length,) = struct.unpack_from("<I", data, pos)
-        if data[pos + 4:pos + 8] != MAGIC:
+        if data[pos + 4:pos + 8] not in (MAGIC_NEW, MAGIC_OLD):
             pos += 1
             continue
         frames.append(data[pos + 8:pos + 8 + length])
@@ -72,7 +73,7 @@ def main():
         for i in range(19):  # the 19 characters of 'YYYY-MM-DD HH:MM:SS'
             keys = collections.Counter(h[j] ^ ord(ts[i]) for ts, h in rows if j < len(h))
             k, n = keys.most_common(1)[0]
-            candidates[f"ts[{i}]={ts[i]!r}"] = (n / sum(keys.values()), k)
+            candidates[f"ts[{i}]={rows[0][0][i]!r}"] = (n / sum(keys.values()), k)
         # a plain constant hypothesis: the char never changes between files
         cand = collections.Counter(h[j] for _ts, h in rows if j < len(h))
         kb, nb = cand.most_common(1)[0]

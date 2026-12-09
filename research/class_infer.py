@@ -20,7 +20,8 @@ import os
 import struct
 import sys
 
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC_NEW = bytes.fromhex("bf08af29")   # current layout, measured 2026-12-09
+MAGIC_OLD = bytes.fromhex("bf08ac29")   # up to 6.0.9
 
 
 def parse(path, limit=None):
@@ -28,7 +29,7 @@ def parse(path, limit=None):
     out, pos = [], 16
     while pos + 8 <= len(data):
         (n,) = struct.unpack_from("<I", data, pos)
-        if data[pos + 4:pos + 8] != MAGIC:
+        if data[pos + 4:pos + 8] not in (MAGIC_NEW, MAGIC_OLD):
             pos += 1
             continue
         out.append(data[pos + 8:pos + 8 + n])

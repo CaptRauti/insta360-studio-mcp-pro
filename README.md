@@ -117,23 +117,27 @@ Studio keeps its own logs, and they are the only place it explains itself. The t
 | `studio_dumps` | List crash minidumps, newest first — `crashes\lag_reports` are written when Studio **hangs** — and explain each one by correlating it with the session log: `ui lag` (real stall) vs. `secondary instance exit` (harmless) |
 | `studio_prefs` | Studio's own settings, which are one plain INI file (`action=read` dumps it, `action=paths` gives the media/project/export locations with each checked, `action=get` resolves a key, `action=set` edits one line). This is where the manual's `Project File Save Path` lives ([preference]) and where the export's codec and hardware switches are ([codec]: `cuda_accel`, `hardware_encoding_h265_export`). `set` refuses while Studio runs, because Studio rewrites the file on exit |
 
-Measured on 6.0.9 (2026-11-24), and this is the part worth knowing before you trust a log:
+Measured on 6.0.9 (2026-11-24) and re-measured on 6.0.10 + 6.1.1 (2026-12-09):
 
 | Area | Readable | Encrypted |
 |---|---|---|
 | `studio\…\*_launcher_*.log`, `*_cef_*.log` | ✅ launcher line, Chromium/GL errors | — |
-| `studio\…\<ts>_<pid>.log`, `*_export_*`, `*_thumbnail_*` | — | ❌ |
+| `studio\…\*\_\*.log` container files (the file name is a real `__` — two underscore bytes, e.g. `…__36072.log`; main/export/thumbnail, `__` not `_` — the `*_*` glob in the tool's own output hides them) | — | ✅ 40/140 on 6.0.9, 19/19 on both builds today |
 | `detector\` (config, GPU state, `detector enable false`) | ✅ | — |
 | `setup\` (Inno Setup install history: **which build, which EXE, when**) | ✅ | — |
-| `quick_look\` | — | ❌ |
+| `quick_look\` | — | ✅ 13/13 on 6.0.9, 1/1 today, all decryptable |
 
 The encrypted files share a constant 16-byte container header
-(`cd013a985f5beca1bcc1ca036aa5d1a0`) and carry `bf08ac29` frame magic; the payload is
-high-entropy, so it is real encryption with a key inside Studio's binaries, not a
-reversible obfuscation. Both tools therefore **report** encryption instead of decoding
-it — a log reader that prints mojibake out of a cipher is worse than one that says it
-cannot read the file. Every read is also confined to the Insta360 tree, so `file` cannot
-be used as an arbitrary file reader.
+(`cd013a985f5beca1bcc1ca036aa5d1a0`) and carry `bf08af29` frame magic — measured on
+6.0.10 and 6.1.1 (2026-12-09); up to 6.0.9 it was `bf08ac29`. The keystream is
+unchanged between builds, the magic check passes byte-by-byte through the reader's
+resync, so the tool accepts both. The payload is high-entropy, so it
+is real encryption with a key inside Studio's binaries, not a reversible
+obfuscation — the key sits in the stripped `InstaStudio360.exe` (the keystream is
+recovered, see `src/log-decrypt.mjs`), and `studio_logs`/`studio_dumps` **decode**
+both builds; a machine with a different schedule is reported as encrypted instead of
+being shown as mojibake. Every read is also confined to the Insta360 tree, so `file`
+cannot be used as an arbitrary file reader.
 
 Live, on this machine:
 
@@ -666,7 +670,7 @@ Kept here because it's hard to find anywhere else:
 - `savePath` in `ExportHeader` is an **output directory**, not a file path. The exporter creates it and writes the file inside, named after the source unless `SourceGroup.dest_file_name` is set.
 - The photo/image export types (`PHOTO` 0 through `DNG_SEQUENCE_DNG_WITH_JPG` 8, `DEMUX_TO_JPEG` 11) accept a source named directly. `VIDEO` (9) and `VIDEO_CLIP` (10) answer `EXPORTER_START_FAILURE` — tested cold, with a clip loaded in the player, and with a project open in Studio; all three the same. The request has no video path field, and the exporter resolves footage from internal project state that neither the UI nor an `.insproj` populates.
 - The exporter dies if you fire a long burst of requests at it; it then needs Studio restarted to come back. Space the calls out.
-- Studio's main/export/thumbnail/`quick_look` logs are an XOR container (a constant 16-byte header `cd013a985f5beca1bcc1ca036aa5d1a0` plus `bf08ac29` frames — **not** a frame header at offset 0, as an earlier reading of this tree claimed), and the launcher, CEF, detector and setup logs in the same tree are plain text. The container key schedule was recovered from the ciphertext itself (see `src/log-decrypt.mjs`), so `studio_logs` reads both kinds; each read is verified against the pid and start time in the file name, and a build with a different schedule is reported as encrypted rather than shown as mojibake. Use `studio_logs` / `studio_dumps` instead of reading the tree by hand: they classify every file, decrypt what they can, scope by area and age, and can reconstruct absolute time from the session directory (`action=window`).
+- Studio's main/export/thumbnail/`quick_look` logs are an XOR container (a constant 16-byte header `cd013a985f5beca1bcc1ca036aa5d1a0` plus `bf08af29` frames from 6.0.10 on — measured 2026-12-09; up to 6.0.9 it was `bf08ac29`, both layouts decrypt — **not** a frame header at offset 0, as an earlier reading of this tree claimed), and the launcher, CEF, detector and setup logs in the same tree are plain text. The container key schedule was recovered from the ciphertext itself (see `src/log-decrypt.mjs`), so `studio_logs` reads both kinds; each read is verified against the pid and start time in the file name, and a build with a different schedule is reported as encrypted rather than shown as mojibake. Use `studio_logs` / `studio_dumps` instead of reading the tree by hand: they classify every file, decrypt what they can, scope by area and age, and can reconstruct absolute time from the session directory (`action=window`).
 
 The probe scripts that got us there are in `research/grpc-probes/`.
 
