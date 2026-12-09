@@ -41,7 +41,7 @@ import string
 import struct
 import sys
 
-MAGIC = bytes.fromhex("bf08ac29")
+MAGIC = bytes.fromhex("bf08af29")  # changed with Studio 6.0.10 (was bf08ac29, <=6.0.9; measured 2026-12-09 on 6.1.1)
 LINE_RE = re.compile(
     r"^\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}\] \[[A-Za-z0-9_]+\] \[[a-z]+\] "
 )

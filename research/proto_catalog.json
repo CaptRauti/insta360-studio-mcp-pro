@@ -3562,201 +3562,207 @@
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "cloudMediaInfoJson",
+      "name": "isImageFootage",
       "number": 5,
-      "type": "TYPE_STRING"
+      "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "cloudPreviewUrl",
+      "name": "cloudMediaInfoJson",
       "number": 6,
       "type": "TYPE_STRING"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "clipIndex",
+      "name": "cloudPreviewUrl",
       "number": 7,
+      "type": "TYPE_STRING"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "clipIndex",
+      "number": 8,
       "type": "TYPE_INT32"
      },
      {
       "label": "LABEL_REPEATED",
       "name": "loopVideoJsonContent",
-      "number": 8,
+      "number": 9,
       "type": "TYPE_STRING"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "srcTotalDurationMs",
-      "number": 9,
+      "number": 10,
       "type": "TYPE_DOUBLE"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "stitch_type",
-      "number": 10,
+      "number": 11,
       "type": "TYPE_ENUM",
       "typeName": ".service.Export2.StitchType"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "enable_image_fusion",
-      "number": 11,
-      "type": "TYPE_BOOL"
-     },
-     {
-      "label": "LABEL_OPTIONAL",
-      "name": "enable_gpx_export",
       "number": 12,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "logo_info",
+      "name": "enable_gpx_export",
       "number": 13,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "logo_info",
+      "number": 14,
       "type": "TYPE_MESSAGE",
       "typeName": ".insta360.cloud.message.ExportInfoLogoInfo"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "dewarp_type",
-      "number": 14,
-      "type": "TYPE_MESSAGE",
-      "typeName": ".google.protobuf.Int32Value"
-     },
-     {
-      "label": "LABEL_OPTIONAL",
-      "name": "stab_level",
       "number": 15,
       "type": "TYPE_MESSAGE",
       "typeName": ".google.protobuf.Int32Value"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "stab_type",
+      "name": "stab_level",
       "number": 16,
+      "type": "TYPE_MESSAGE",
+      "typeName": ".google.protobuf.Int32Value"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "stab_type",
+      "number": 17,
       "type": "TYPE_ENUM",
       "typeName": ".service.Export2.StabilizationType"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "enable_direction_lock",
-      "number": 17,
-      "type": "TYPE_BOOL"
-     },
-     {
-      "label": "LABEL_OPTIONAL",
-      "name": "enable_pano_fpv",
       "number": 18,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_immersion",
+      "name": "enable_pano_fpv",
       "number": 19,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_head_track",
+      "name": "enable_immersion",
       "number": 20,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_camera_move",
+      "name": "enable_head_track",
       "number": 21,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_stab",
+      "name": "enable_camera_move",
       "number": 22,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "dashboard_extra",
+      "name": "enable_stab",
       "number": 23,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "dashboard_extra",
+      "number": 24,
       "type": "TYPE_MESSAGE",
       "typeName": ".service.Export2.DashboardExtra"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "enable_flat_logo",
-      "number": 24,
+      "number": 25,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "flat_logo_info",
-      "number": 25,
+      "number": 26,
       "type": "TYPE_MESSAGE",
       "typeName": ".service.Export2.FlatLogoInfo"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "real_userrotationdegree",
-      "number": 26,
-      "type": "TYPE_INT32"
-     },
-     {
-      "label": "LABEL_OPTIONAL",
-      "name": "propeller_guard_status",
       "number": 27,
       "type": "TYPE_INT32"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_cold_shoe",
+      "name": "propeller_guard_status",
       "number": 28,
-      "type": "TYPE_BOOL"
+      "type": "TYPE_INT32"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "enable_cooling_shell",
+      "name": "enable_cold_shoe",
       "number": 29,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "cloud_still_quat_path",
+      "name": "enable_cooling_shell",
       "number": 30,
-      "type": "TYPE_STRING"
+      "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "cloud_immersion_quat_path",
+      "name": "cloud_still_quat_path",
       "number": 31,
       "type": "TYPE_STRING"
      },
      {
       "label": "LABEL_OPTIONAL",
-      "name": "screenshot_target_time_ms",
+      "name": "cloud_immersion_quat_path",
       "number": 32,
+      "type": "TYPE_STRING"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "screenshot_target_time_ms",
+      "number": 33,
       "type": "TYPE_DOUBLE"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "photo_group_type",
-      "number": 33,
+      "number": 34,
       "type": "TYPE_INT32"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "enable_bottom_stitching_optimize",
-      "number": 34,
+      "number": 35,
       "type": "TYPE_BOOL"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "accessory_type",
-      "number": 35,
+      "number": 36,
       "type": "TYPE_INT32"
      },
      {
       "label": "LABEL_OPTIONAL",
       "name": "custom_blend_angle",
-      "number": 36,
+      "number": 37,
       "type": "TYPE_FLOAT"
      }
     ],
@@ -4171,17 +4177,6 @@
     "field": [
      {
       "label": "LABEL_OPTIONAL",
-      "name": "positionZ",
-      "number": 1,
-      "type": "TYPE_INT32"
-     }
-    ],
-    "name": "LocalVideoFxZOrder"
-   },
-   {
-    "field": [
-     {
-      "label": "LABEL_OPTIONAL",
       "name": "exportType",
       "number": 1,
       "type": "TYPE_ENUM",
@@ -4200,16 +4195,15 @@
       "number": 3,
       "type": "TYPE_MESSAGE",
       "typeName": ".service.Export2.LocalImageExportParam"
-     },
-     {
-      "label": "LABEL_REPEATED",
-      "name": "videoFxZOrder",
-      "number": 4,
-      "type": "TYPE_MESSAGE",
-      "typeName": ".service.Export2.LocalVideoFxZOrder"
      }
     ],
-    "name": "LocalExtraParams"
+    "name": "LocalExtraParams",
+    "reservedRange": [
+     {
+      "end": 5,
+      "start": 4
+     }
+    ]
    },
    {
     "field": [
@@ -5927,9 +5921,143 @@
       "name": "timeStampMs",
       "number": 3,
       "type": "TYPE_INT64"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "index",
+      "number": 4,
+      "type": "TYPE_INT32"
      }
     ],
     "name": "ThumbnailInfo"
+   },
+   {
+    "field": [
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "frameIndex",
+      "number": 1,
+      "type": "TYPE_INT64"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "frameTimeMs",
+      "number": 2,
+      "type": "TYPE_INT64"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "clipId",
+      "number": 3,
+      "type": "TYPE_INT64"
+     }
+    ],
+    "name": "TimelineThumbnailPoint"
+   },
+   {
+    "field": [
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "id",
+      "number": 1,
+      "type": "TYPE_INT64"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "sourceGroup",
+      "number": 2,
+      "type": "TYPE_MESSAGE",
+      "typeName": ".service.Thumbnail.SourceGroup"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "width",
+      "number": 3,
+      "type": "TYPE_INT32"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "height",
+      "number": 4,
+      "type": "TYPE_INT32"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "renderType",
+      "number": 5,
+      "type": "TYPE_ENUM",
+      "typeName": ".service.Thumbnail.ThumbnailRenderType"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "task_type",
+      "number": 6,
+      "type": "TYPE_ENUM",
+      "typeName": ".service.Thumbnail.ThumbnailTaskType"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "onlyUseKeyframe",
+      "number": 7,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "thumbalPath",
+      "number": 8,
+      "type": "TYPE_STRING"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "isCloud",
+      "number": 9,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "mediaId",
+      "number": 10,
+      "type": "TYPE_STRING"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "cloudMediaInfoJson",
+      "number": 11,
+      "type": "TYPE_STRING"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "is_pano_export",
+      "number": 12,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "is_pano_media",
+      "number": 13,
+      "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "export_type",
+      "number": 14,
+      "type": "TYPE_INT32"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "aspect_ratio",
+      "number": 15,
+      "type": "TYPE_INT32"
+     },
+     {
+      "label": "LABEL_REPEATED",
+      "name": "points",
+      "number": 16,
+      "type": "TYPE_MESSAGE",
+      "typeName": ".service.Thumbnail.TimelineThumbnailPoint"
+     }
+    ],
+    "name": "TimelineThumbnailRequest"
    },
    {
     "field": [
@@ -6007,6 +6135,19 @@
       "name": "SendRequest",
       "options": {},
       "outputType": ".service.Thumbnail.ThumbnailReply"
+     },
+     {
+      "inputType": ".service.Thumbnail.ThumbnailRequest",
+      "name": "SendCoverRequest",
+      "options": {},
+      "outputType": ".service.Thumbnail.ThumbnailReply"
+     },
+     {
+      "inputType": ".service.Thumbnail.TimelineThumbnailRequest",
+      "name": "SendTimelineRequest",
+      "options": {},
+      "outputType": ".service.Thumbnail.ThumbnailReply",
+      "serverStreaming": true
      },
      {
       "inputType": ".service.Thumbnail.SceneDetectRequest",
@@ -6705,6 +6846,9 @@
   "syntax": "proto3"
  },
  "commands/editinfo_list.proto": {
+  "dependency": [
+   "file_process_state.proto"
+  ],
   "enumType": [
    {
     "name": "ResultIndex",
@@ -6829,6 +6973,24 @@
      }
     ],
     "name": "FavoriteInfo"
+   },
+   {
+    "field": [
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "state",
+      "number": 1,
+      "type": "TYPE_ENUM",
+      "typeName": ".insta360.messages.FileProcessState"
+     }
+    ],
+    "name": "ProcessingInfo",
+    "reservedRange": [
+     {
+      "end": 3,
+      "start": 2
+     }
+    ]
    },
    {
     "field": [
@@ -7021,6 +7183,22 @@
        {
         "name": "SUB_MEDIA_TYPE_PHOTO_GIMBAL_PANO_MODE",
         "number": 32
+       },
+       {
+        "name": "SUB_MEDIA_TYPE_VIDEO_CONCERT",
+        "number": 33
+       },
+       {
+        "name": "SUB_MEDIA_TYPE_VIDEO_DUAL_SCENE",
+        "number": 34
+       },
+       {
+        "name": "SUB_MEDIA_TYPE_PHOTO_PORTRAIT",
+        "number": 35
+       },
+       {
+        "name": "SUB_MEDIA_TYPE_VIDEO_PORTRAIT",
+        "number": 36
        }
       ]
      },
@@ -7135,6 +7313,13 @@
       "name": "needs_idle_analysis",
       "number": 6,
       "type": "TYPE_BOOL"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "processing_info",
+      "number": 7,
+      "type": "TYPE_MESSAGE",
+      "typeName": ".insta360.messages.ProcessingInfo"
      }
     ],
     "name": "EditFileInfo"
@@ -7314,6 +7499,9 @@
    "objcClassPrefix": "INSPB"
   },
   "package": "insta360.messages",
+  "publicDependency": [
+   0
+  ],
   "syntax": "proto3"
  },
  "data_tuple.proto": {
@@ -24914,6 +25102,10 @@
        {
         "name": "THUMBNAIL_TYPE_H264",
         "number": 3
+       },
+       {
+        "name": "THUMBNAIL_TYPE_H265",
+        "number": 4
        }
       ]
      },
@@ -27666,6 +27858,13 @@
       "number": 221,
       "type": "TYPE_ENUM",
       "typeName": ".insta360.messages.ExtraMetadata.ThumbnailType"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "eis_crop_info",
+      "number": 222,
+      "type": "TYPE_MESSAGE",
+      "typeName": ".insta360.messages.ExtraMetadata.EisCropInfo"
      }
     ],
     "name": "ExtraMetadata",
@@ -28715,6 +28914,41 @@
        }
       ],
       "name": "ThumbnailHeroRotQuatData"
+     },
+     {
+      "field": [
+       {
+        "label": "LABEL_OPTIONAL",
+        "name": "h",
+        "number": 1,
+        "type": "TYPE_FLOAT"
+       },
+       {
+        "label": "LABEL_OPTIONAL",
+        "name": "w",
+        "number": 2,
+        "type": "TYPE_FLOAT"
+       },
+       {
+        "label": "LABEL_OPTIONAL",
+        "name": "shiftx",
+        "number": 3,
+        "type": "TYPE_FLOAT"
+       },
+       {
+        "label": "LABEL_OPTIONAL",
+        "name": "shifty",
+        "number": 4,
+        "type": "TYPE_FLOAT"
+       },
+       {
+        "label": "LABEL_OPTIONAL",
+        "name": "valid",
+        "number": 5,
+        "type": "TYPE_UINT32"
+       }
+      ],
+      "name": "EisCropInfo"
      }
     ]
    },
@@ -28949,6 +29183,37 @@
    }
   ],
   "name": "extra_recipe.proto",
+  "package": "insta360.messages",
+  "syntax": "proto3"
+ },
+ "file_process_state.proto": {
+  "enumType": [
+   {
+    "name": "FileProcessState",
+    "value": [
+     {
+      "name": "FILE_PROCESS_STATE_UNSPECIFIED",
+      "number": 0
+     },
+     {
+      "name": "FILE_PROCESS_STATE_PROCESSING",
+      "number": 1
+     },
+     {
+      "name": "FILE_PROCESS_STATE_DONE_SUCCESS",
+      "number": 2
+     },
+     {
+      "name": "FILE_PROCESS_STATE_DONE_FAILED",
+      "number": 3
+     }
+    ]
+   }
+  ],
+  "name": "file_process_state.proto",
+  "options": {
+   "objcClassPrefix": "INSPB"
+  },
   "package": "insta360.messages",
   "syntax": "proto3"
  },
@@ -33364,6 +33629,12 @@
       "number": 27,
       "type": "TYPE_MESSAGE",
       "typeName": ".insta360.cloud.message.CaptureBeautyInfo"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "isEmptyClip",
+      "number": 28,
+      "type": "TYPE_BOOL"
      }
     ],
     "name": "SourceFileClipsInfo"
@@ -36632,6 +36903,12 @@
       "name": "durationMs",
       "number": 3,
       "type": "TYPE_DOUBLE"
+     },
+     {
+      "label": "LABEL_OPTIONAL",
+      "name": "positionZ",
+      "number": 4,
+      "type": "TYPE_INT32"
      }
     ],
     "name": "MeiSheEffect"
