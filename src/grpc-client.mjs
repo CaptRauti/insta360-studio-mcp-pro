@@ -269,6 +269,121 @@ function u32be(n) {
   return b;
 }
 
+/**
+ * Perform a server-streaming gRPC call over HTTP/2: send one length-prefixed
+ * request frame, half-close, then split the response body into its
+ * length-prefixed messages. Returns every complete message the server sent
+ * (SendTimelineRequest streams ThumbnailReply messages; the last one may
+ * arrive after our timeout, so the promise resolves with what came in).
+ * @param {object} opts
+ * @param {number} opts.port localhost port
+ * @param {string} opts.path e.g. "/service.Thumbnail.ThumbnailService/SendTimelineRequest"
+ * @param {Buffer} opts.payload serialized protobuf request
+ * @param {number} [opts.timeoutMs]
+ * @param {Buffer[] | null} [opts trailersOnly] reserved: header-only response info
+ * @returns {Promise<Buffer[]>} complete messages, in arrival order
+ */
+export function serverStreamCall({ port, path, payload, timeoutMs = 180000 }) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const messages = [];
+    let grpcStatus = null;
+    let grpcMessage = null;
+
+    const finish = (err) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      client.close(); // while still open — after `settled` was flagged, close would be a no-op and the process would hang
+      client.destroy?.(); // free the session handle so the test runner can exit
+      if (err) {
+        reject(err);
+        return;
+      }
+      if (buf.length > 0) {
+        // grpc-js reports this as INTERNAL "encountered unexpected EOF":
+        // the declared frame never arrived in full, so nothing was guessed.
+        reject(new GrpcError(`gRPC ${path}: stream ended mid-frame (${buf.length} bytes of a declared frame missing)`, "INTERNAL"));
+        return;
+      }
+      if (grpcStatus !== null && grpcStatus !== 0) {
+        reject(new GrpcError(`gRPC ${path} failed: status=${grpcStatus} ${grpcMessage ?? ""}`.trim(), grpcStatus, grpcMessage));
+        return;
+      }
+      resolve(messages);
+    };
+
+    const timer = setTimeout(() => {
+      // A stream that dies mid-flight must not fake completion: only the
+      // messages already framed in full are returned, with the trailer
+      // status honored first if it arrived.
+      finish();
+    }, timeoutMs);
+
+    const client = http2.connect(`http://127.0.0.1:${port}`);
+    client.on("error", (err) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(new GrpcError(`gRPC connection error: ${err.message}`, "UNAVAILABLE"));
+      }
+    });
+
+    const req = client.request(
+      {
+        ":method": "POST",
+        ":path": path,
+        "content-type": "application/grpc",
+        te: "trailers",
+        "grpc-accept-encoding": "identity",
+        "grpc-timeout": `${Math.max(1, Math.floor(timeoutMs / 1000))}S`,
+      },
+      { endStream: false },
+    );
+
+    req.on("response", (headers) => {
+      if (headers["grpc-status"] !== undefined) grpcStatus = Number(headers["grpc-status"]);
+      if (headers["grpc-message"] !== undefined) grpcMessage = String(headers["grpc-message"]);
+    });
+    req.on("trailers", (trailers) => {
+      if (trailers["grpc-status"] !== undefined) grpcStatus = Number(trailers["grpc-status"]);
+      if (trailers["grpc-message"] !== undefined) grpcMessage = String(trailers["grpc-message"]);
+    });
+
+    // Parse the length-prefixed frame stream. A frame whose declared length
+    // never arrives in full is NOT reported as a message (a truncated final
+    // frame means the stream was cut, same as grpc-js dropping it).
+    let buf = Buffer.alloc(0);
+    req.on("data", (chunk) => {
+      buf = Buffer.concat([buf, chunk]);
+      while (buf.length >= 5) {
+        const len = buf.readUInt32BE(1);
+        if (buf.length < 5 + len) break;
+        if (buf[0] !== 0) {
+          buf = buf.subarray(5 + len); // compressed flag: consumed without recording
+          continue;
+        }
+        messages.push(buf.subarray(5, 5 + len));
+        buf = buf.subarray(5 + len);
+      }
+    });
+
+    req.on("error", (err) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(new GrpcError(`gRPC request error: ${err.message}`, "UNAVAILABLE"));
+      }
+    });
+    req.on("close", () => {
+      // both halves closed => the server's stream ended (Node http2 emits
+      // nothing else when the server sends its END_STREAM flag)
+      finish();
+    });
+    req.end(Buffer.concat([Buffer.from([0]), u32be(payload.length), payload]), undefined, { endStream: true });
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Service discovery
 // ---------------------------------------------------------------------------

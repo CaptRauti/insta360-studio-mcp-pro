@@ -18,11 +18,17 @@
 //   ThumbnailInfo      1 thumbnailPath  2 frameIndex  3 timeStampMs
 //   SourceGroup        1 repeated sourceFile
 //   SceneDetectRequest 1 source_group_name  2 source_group(SourceGroup)
+//   TimelineThumbnailRequest 1 id, 2 sourceGroup, 3 width, 4 height,
+//     5 renderType, 6 task_type, 7 onlyUseKeyframe, 8 thumbalPath, 9 isCloud,
+//     10 mediaId, 11 cloudMediaInfoJson, 12 is_pano_export, 13 is_pano_media,
+//     14 export_type, 15 aspect_ratio, 16 repeated TimelineThumbnailPoint
+//     (point: 1 frameIndex, 2 frameTimeMs, 3 clipId) -- 6.1.1 descriptor
 //   SceneDetectReply   1 source_group_name  2 err_code
-//   HeartBeat          1 count  2 exit_app
 //
-// The four methods the service serves:
+// The methods the service serves:
 //   SendRequest(ThumbnailRequest)              -> ThumbnailReply
+//   SendCoverRequest(ThumbnailRequest)         -> ThumbnailReply   (unary; 6.1.1)
+//   SendTimelineRequest(TimelineThumbnailRequest) -> stream of ThumbnailReply (6.1.1)
 //   SendSceneDetectRequest(SceneDetectRequest) -> SceneDetectReply
 //   SendHeartBeatPackage(HeartBeat)            -> HeartBeat
 //   Remove(SourceGroup)                        -> SourceGroup
@@ -39,11 +45,14 @@ import {
   fieldBytes,
   fieldInt,
   fieldString,
+  serverStreamCall,
   unaryCall,
 } from "./grpc-client.mjs";
 
 export const SERVICE = "/service.Thumbnail.ThumbnailService";
 const PATH_SEND = `${SERVICE}/SendRequest`;
+const PATH_SEND_COVER = `${SERVICE}/SendCoverRequest`; // unary, 6.1.1
+const PATH_SEND_TIMELINE = `${SERVICE}/SendTimelineRequest`; // server-streaming, 6.1.1
 const PATH_SCENE_DETECT = `${SERVICE}/SendSceneDetectRequest`;
 const PATH_HEARTBEAT = `${SERVICE}/SendHeartBeatPackage`;
 const PATH_REMOVE = `${SERVICE}/Remove`;
@@ -60,6 +69,88 @@ const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 export function buildSourceGroup(files) {
   const names = Array.isArray(files) ? files : files ? [files] : [];
   return Buffer.concat(names.map((f) => fieldString(1, f)));
+}
+
+/**
+ * TimelineThumbnailRequest — the 6.1.1 payload of SendTimelineRequest
+ * (server-streaming). Field numbers per the live descriptor; strings are
+ * emitted when non-empty, numbers/bools when defined. `points` is repeated
+ * field 16: each { frameIndex, frameTimeMs, clipId } becomes
+ * TimelineThumbnailPoint { 1, 2, 3 }.
+ */
+export function buildTimelineThumbnailRequest({
+  id,
+  sourceGroup,
+  width,
+  height,
+  renderType,
+  taskType,
+  onlyUseKeyframe,
+  thumbalPath,
+  isCloud,
+  mediaId,
+  cloudMediaInfoJson,
+  isPanoExport,
+  isPanoMedia,
+  exportType,
+  aspectRatio,
+  points = [],
+} = {}) {
+  const parts = [];
+  if (id !== undefined) parts.push(fieldInt(1, id));
+  const group = sourceGroup ?? null;
+  if (group) parts.push(fieldBytes(2, group));
+  if (width !== undefined) parts.push(fieldInt(3, width));
+  if (height !== undefined) parts.push(fieldInt(4, height));
+  if (renderType !== undefined) parts.push(fieldInt(5, renderType));
+  if (taskType !== undefined) parts.push(fieldInt(6, taskType));
+  if (onlyUseKeyframe !== undefined) parts.push(fieldBool(7, onlyUseKeyframe));
+  if (thumbalPath) parts.push(fieldString(8, thumbalPath));
+  if (isCloud !== undefined) parts.push(fieldBool(9, isCloud));
+  if (mediaId) parts.push(fieldString(10, mediaId));
+  if (cloudMediaInfoJson) parts.push(fieldString(11, cloudMediaInfoJson));
+  if (isPanoExport !== undefined) parts.push(fieldBool(12, isPanoExport));
+  if (isPanoMedia !== undefined) parts.push(fieldBool(13, isPanoMedia));
+  if (exportType !== undefined) parts.push(fieldInt(14, exportType));
+  if (aspectRatio !== undefined) parts.push(fieldInt(15, aspectRatio));
+  for (const p of list(points)) {
+    const inner = [];
+    if (p.frameIndex !== undefined) inner.push(fieldInt(1, p.frameIndex));
+    if (p.frameTimeMs !== undefined) inner.push(fieldInt(2, p.frameTimeMs));
+    if (p.clipId !== undefined) inner.push(fieldInt(3, p.clipId));
+    parts.push(fieldBytes(16, Buffer.concat(inner)));
+  }
+  return Buffer.concat(parts);
+}
+
+/**
+ * SendCoverRequest — the same ThumbnailRequest message the cover pipeline
+ * fills (6.1.1 added the RPC; the payload builder is buildThumbnailRequest).
+ */
+export function buildCoverRequest(req) {
+  return buildThumbnailRequest(req);
+}
+
+/** One stream message of SendTimelineRequest is a full ThumbnailReply. */
+export async function sendTimelineRequest({ port, request, timeoutMs = 60000 }) {
+  const messages = await serverStreamCall({
+    port,
+    path: PATH_SEND_TIMELINE,
+    payload: Buffer.isBuffer(request) ? request : buildTimelineThumbnailRequest(request),
+    timeoutMs,
+  });
+  return messages.map(decodeThumbnailReply);
+}
+
+/** SendCoverRequest: unary, same request message as SendRequest. */
+export async function sendCoverRequest({ port, request, timeoutMs = 60000 }) {
+  const reply = await unaryCall({
+    port,
+    path: PATH_SEND_COVER,
+    payload: Buffer.isBuffer(request) ? request : buildThumbnailRequest(request),
+    timeoutMs,
+  });
+  return decodeThumbnailReply(reply);
 }
 
 /**

@@ -13,6 +13,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 
@@ -33,7 +34,7 @@ import {
   requireExporterPort,
   startExporting,
 } from "./exporter.mjs";
-import { discoverExporter, discoverThumbnail, portOpen } from "./grpc-client.mjs";
+import { discoverExporter, discoverThumbnail, portOpen, asNumber, asString, decodeMessage, unaryCall, serverStreamCall } from "./grpc-client.mjs";
 import { LOCATION_KEYS, getPref, prefsFile, readPaths, readPrefs, setPref, studioGuiRunning } from "./prefs.mjs";
 import {
   findProjects,
@@ -51,6 +52,12 @@ import { clipOrder, readTransitionManifest, removeTransition, scanTransitionAsse
 import { checkProject, RULES, UNVERIFIABLE } from "./preflight.mjs";
 import { clearFilter, filterRoot, filterState, readFilterManifest, scanInstalledFilters, setFilter } from "./filters.mjs";
 import {
+  buildSourceGroup as buildThumbnailSourceGroup,
+  buildThumbnailRequest,
+  buildTimelineThumbnailRequest,
+  sendCoverRequest,
+  sendTimelineRequest,
+  decodeThumbnailReply,
   removeThumbnail,
   requestThumbnail,
   requireThumbnailPort,
@@ -1149,6 +1156,98 @@ tool(
   },
 );
 
+tool(
+  "studio_timeline_thumbnails",
+  {
+    description:
+      "SendTimelineRequest (the RPC 6.1.1 added, server-streaming): ask the thumbnail service to render the " +
+      "listed timeline points of one source group. Each point carries { frameIndex, frameTimeMs, clipId } " +
+      "(field numbers 1/2/3 per the live descriptor). Measured live 2026-12-10: every point gets its own " +
+      "stream reply, the service writes seek_<ms>.jpg under `thumbalPath` and the field echo matches the " +
+      "request; `clipId` made no difference for a single-source group (two identical requests differing " +
+      "only in clipId produced byte-identical files). One request per call — do not loop it. Requires the " +
+      "service to know the source (it writes only where its own folder for that source exists).",
+    inputSchema: {
+      files: z.array(z.string()).min(1).describe("Absolute paths of the source files (the SourceGroup, descriptor field 2)"),
+      width: z.number().int().optional(),
+      height: z.number().int().optional(),
+      renderType: z.number().int().optional().describe("0 kPlane | 1 kPlaneSphere | 2 kSphere | 3 kDewarp | 4 kStereo"),
+      taskType: z.number().int().optional().describe("0 kFootageCover | 1 kSingleTask | 2 kQuickSeekTask"),
+      onlyUseKeyframe: z.boolean().optional(),
+      thumbalPath: z.string().optional().describe("The service's own folder for this source; required or it answers 'empty thumbnail path'"),
+      isCloud: z.boolean().optional(),
+      mediaId: z.string().optional(),
+      cloudMediaInfoJson: z.string().optional(),
+      isPanoExport: z.boolean().optional(),
+      isPanoMedia: z.boolean().optional().describe("Set for 360 footage so the frame is projected correctly"),
+      exportType: z.number().int().optional(),
+      aspectRatio: z.number().int().optional(),
+      points: z.array(z.object({ frameIndex: z.number().int().optional(), frameTimeMs: z.number().int().optional(), clipId: z.number().int().optional() })).min(1),
+      timeoutMs: z.number().int().optional(),
+    },
+  },
+  async ({ files, points, timeoutMs = 60000, ...rest }) => {
+    const port = requireThumbnailPort();
+    const missing = files.filter((f) => !existsSync(f));
+    if (missing.length) return { requested: false, error: "Source file not found", missing };
+    const payload = buildTimelineThumbnailRequest({ ...rest, sourceGroup: buildThumbnailSourceGroup(files), points });
+    const msgs = await serverStreamCall({ port, path: "/service.Thumbnail.ThumbnailService/SendTimelineRequest", payload, timeoutMs });
+    const replies = msgs.map(decodeThumbnailReply);
+    return {
+      port,
+      requested: true,
+      bytesSent: payload.length,
+      points: replies.map((r) => ({
+        ...r,
+        thumbnails: r.thumbnails.map((t) => ({ ...t, onDisk: t.thumbnailPath ? existsSync(t.thumbnailPath) : false })),
+      })),
+    };
+  },
+);
+
+tool(
+  "studio_cover_request",
+  {
+    description:
+      "SendCoverRequest (the RPC 6.1.1 added, unary; same ThumbnailRequest message as studio_thumbnail_request). " +
+      "Measured live 2026-12-10 with taskType left unset: the service writes simple_cover_v2.jpg into its folder " +
+      "for the source; with taskType=1 it answers clip_0_cover.jpg. Needs `thumbalPath` (its folder for the " +
+      "source) or it answers 'empty thumbnail path'; the source must be one the service knows.",
+    inputSchema: {
+      files: z.array(z.string()).min(1).describe("Absolute paths of the source files"),
+      width: z.number().int().optional(),
+      height: z.number().int().optional(),
+      renderType: z.number().int().optional().describe("0 kPlane | 1 kPlaneSphere | 2 kSphere | 3 kDewarp | 4 kStereo"),
+      taskType: z.number().int().optional().describe("0 kFootageCover | 1 kSingleTask | 2 kQuickSeekTask"),
+      onlyUseKeyframe: z.boolean().optional(),
+      taskPriority: z.number().int().optional(),
+      clipId: z.number().int().optional(),
+      frameTimeMs: z.number().int().optional(),
+      isCloud: z.boolean().optional(),
+      mediaId: z.string().optional(),
+      cloudMediaInfoJson: z.string().optional(),
+      thumbalPath: z.string().optional(),
+      isPanoExport: z.boolean().optional(),
+      isPanoMedia: z.boolean().optional(),
+      exportType: z.number().int().optional(),
+      aspectRatio: z.number().int().optional(),
+      timeoutMs: z.number().int().optional(),
+    },
+  },
+  async ({ files, timeoutMs = 60000, ...rest }) => {
+    const port = requireThumbnailPort();
+    const missing = files.filter((f) => !existsSync(f));
+    if (missing.length) return { requested: false, error: "Source file not found", missing };
+    const reply = await sendCoverRequest({ port, request: { ...rest, files }, timeoutMs });
+    return {
+      port,
+      requested: true,
+      pointList: reply.thumbnails.map((t) => ({ ...t, onDisk: t.thumbnailPath ? existsSync(t.thumbnailPath) : false })),
+      ...reply,
+    };
+  },
+);
+
 // ---------------------------------------------------------------------------
 // Studio install inspection
 // ---------------------------------------------------------------------------
@@ -1917,5 +2016,9 @@ tool(
 // Start
 // ---------------------------------------------------------------------------
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+export { server }; // the test suite connects the same registry over an in-memory pair
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}

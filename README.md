@@ -102,6 +102,8 @@ anything the UI or an `.insproj` hands it.
 | `studio_scene_detect` | Ask the service to analyse a source for scene changes |
 | `studio_thumbnail_remove` | Drop cached thumbnails for named sources |
 | `studio_thumbnail_heartbeat` | Keep-alive for the thumbnail service |
+| `studio_timeline_thumbnails` | SendTimelineRequest (the RPC 6.1.1 added, server-streaming): render the listed timeline points of one source group; every point gets its own stream reply and the file is written under `thumbalPath` (`seek_<ms>.jpg`). Verified live 2026-12-10 through this registry (two points, both on disk) |
+| `studio_cover_request` | SendCoverRequest (the RPC 6.1.1 added, unary): the same `ThumbnailRequest` as `studio_thumbnail_request`; verified live 2026-12-10 through this registry (writes `simple_cover_v2.jpg` in the service's folder for the source) |
 | `studio_install_info` | Inspect the install directory |
 | `studio_camera_caps` | Which FOV types, modes, aspects and reframe angles a camera allows — from the FOV/distance tables inside Studio's Qt resources |
 
@@ -609,7 +611,7 @@ All of these were run and the outputs checked with `ffprobe` / `file` — the si
 ## Tests
 
 ```bash
-npm test                # wire format, .insproj, camera matrix, OCR, export request, dialog OCR, export queue, thumbnail payloads, log/dump reader, keyframe track, colour filters, transitions, preflight, the Media-page reader and writer — 277 tests, plus the clip-metadata and pref checks (clip metadata skips when its F: fixtures are absent)
+npm test                # wire format, .insproj, camera matrix, OCR, export request, dialog OCR, export queue, thumbnail payloads, log/dump reader, keyframe track, colour filters, transitions, preflight, the Media-page reader and writer, the timeline/cover RPC builders, the stream helper and the registry test (tests/thumbnail-timeline.test.mjs — its live part needs LIVE_TL_SOURCE + LIVE_TL_FOLDER; the registry test needs a running Studio) — 299 tests, plus the clip-metadata and pref checks (clip metadata skips when its F: fixtures are absent)
 npm run check           # syntax-check every module
 npm run test:nvap       # NVAP extractor self-test (hybrid headers, 44/44 containers)
 npm run probe           # live MCP handshake, tool list, gRPC port discovery
@@ -681,7 +683,7 @@ The probe scripts that got us there are in `research/grpc-probes/`.
 | File | What it holds |
 |---|---|
 | `docs/FEATURE_SURVEY.md` | Studio's documented feature set, per-page manual URLs, per-model applicability — the source list for what can be automated at all |
-| `docs/DEVELOPMENT_BACKLOG.md` | Manual-vs-server coverage audit: what Studio documents, what these 50 tools cover, and the ranked list of functions still to build |
+| `docs/DEVELOPMENT_BACKLOG.md` | Manual-vs-server coverage audit: what Studio documents, what these 52 tools cover, and the ranked list of functions still to build |
 | `docs/INSPROJ_SCHEMA.md` | The measured `.insproj` schema, including the frame arithmetic `len(c) = source_total_frames − leftTrim − rightTrim` |
 | `docs/ASSET_CATALOG.md` | Asset library and unpacked NVAP contents |
 
