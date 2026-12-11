@@ -233,6 +233,9 @@ export function normaliseClip(clip) {
       flat: clip.flat_logo_watermark ?? null,
       logo: clip.logo_watermark ?? null,
       time: clip.time_watermark ?? null,
+      // 6.1.x: the exclusive watermark object (enable/location/selectedPath/transparency),
+      // written by Studio's autosave; kept here so the reader view surfaces it too.
+      exclusive: clip.exclusive_watermark ?? null,
     },
     dashboard: {
       ...dash,

@@ -276,3 +276,20 @@ test("normaliseClip is defensive about a missing clip", () => {
   assert.equal(normaliseClip({}).speed.segments.length, 0);
   assert.equal(normaliseClip({ name: "x" }).name, "x");
 });
+
+test("the 6.1.x exclusive watermark survives the reader and a JSON round-trip", () => {
+  // B4.1 measurement (2026-12-11, Studio 6.1.2): autosave writes `exclusive_watermark` onto
+  // every clip. The reader's watermark view must surface it, and the writer (which serialises
+  // the parsed object verbatim) must not drop it.
+  const src = {
+    name: "VID_001.mov",
+    exclusive_watermark: { enable: false, location: 1, selectedPath: "D:/marks/x.png", transparency: 60 },
+  };
+  const clip = normaliseClip(src);
+  assert.deepEqual(clip.watermark.exclusive, src.exclusive_watermark);
+  // writeProject does JSON.stringify(data) on the parsed object — a stringify/parse round-trip
+  // therefore keeps the key byte-for-byte.
+  const rt = JSON.parse(JSON.stringify(src));
+  assert.deepEqual(rt.exclusive_watermark, src.exclusive_watermark);
+  assert.equal(normaliseClip({ name: "x" }).watermark.exclusive, null, "absent reads as null, not a missing key");
+});

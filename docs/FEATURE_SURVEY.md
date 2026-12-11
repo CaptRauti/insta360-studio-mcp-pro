@@ -350,6 +350,22 @@ The split exists in **two places** (timeline toolbar and the clip-detail viewfin
 splits at the **playhead position**. What the split writes into the `.insproj` is measured in
 B4.1 — the strings only prove the UI surface.
 
+**B4.1 measurement (2026-12-11, mcpKey project, Studio 6.1.2).** The toolbar split icon
+(window x≈186) cuts the selected clip at the playhead: `rightTrim`/`source_right_trim` grow on
+the cut clip, following clips ripple left (`startFrame` shifts), and the project `frames`
+shrinks — the right half is discarded, no new clip appears (measured twice: playhead 1325 →
+`rightTrim` 837; playhead 170 → `rightTrim` 1992). `key_frame_track.node_list` is **unchanged**
+by every split click — no segment keys appear there; node_list keeps its timed-keyframe /
+transition-node alternation. The other two bracket icons (x≈94, x≈140) were no-ops in the
+measured state — consistent with `split_tracking` (empty `head_track_list`) and a degenerate
+`split_viewpoint` position; attribution provisional. Studio **autosaves** ("Automatisch
+gespeichert" in the title bar) and **Ctrl+S is "Screenshot aufnehmen"** (6.1.2 screen
+recording), not a save — so there is no manual-save entry to find. The autosave also persisted
+`exclusive_watermark{enable,location,selectedPath,transparency}` on every clip (the B4.2
+schema) plus project-level `autoCutRevision`/`modifiedRevision`/`multiViewUsed`/
+`projectBusinessType`. The writer is byte-safe: `writeProject` serialises the parsed object
+verbatim, and `normaliseClip` now models the exclusive watermark (`watermark.exclusive`).
+
 ### Batch edit (1 key)
 
 | Key | String (de-DE, 6.1.1) |
