@@ -306,14 +306,15 @@ Official per-version "update log" is published in the Insta360 **Downloads cente
 
 ---
 
-## 22. The 6.1.1 UI-string surface (+78 keys, measured 2026-12-09)
+## 22. The 6.0.10–6.1.2 UI-string surface (+78 keys on 6.1.1, +13 on 6.1.2)
 
 The installed build moved 6.0.9 → 6.0.10 → **6.1.1** on 2026-12-09 (both `install_type=silent`,
-launcher logs). Measuring `translations/de-DE.json` on 6.1.1 against the 6.0.9-era cache of
-2026-11-22 gives **2689 keys: +78 added, 0 removed**. The official changelog texts for 6.0.10 and
-6.1.1 were not retrievable (download page behind a JS/Cookie wall), so this string map **is** the
-feature list for the two versions. All 78 keys are grouped below — none is orphaned.
-(`en-US.json` on the same build carries 2726 keys.)
+launcher logs) and **6.1.1 → 6.1.2** on 2026-12-11. Measuring `translations/de-DE.json` on 6.1.1
+against the 6.0.9-era cache of 2026-11-22 gives **2689 keys: +78 added, 0 removed**. The official
+changelog texts for 6.0.10 and 6.1.1 were not retrievable (download page behind a JS/Cookie wall),
+so this string map **is** the feature list for the two versions. All 78 keys are grouped below —
+none is orphaned. (`en-US.json` on the same build carries 2726 keys.) The 6.1.2 delta (+13 keys,
+all one feature) is its own subsection below.
 
 ### Watermark dialog — the B2 surface (9 keys)
 
@@ -499,6 +500,36 @@ Studio 6.1.1 now warns when its **local helper services** (exporter/thumbnail, t
 server also talks to) are unreachable — with an AdGuard/localhost hint. Our gRPC path must not be
 the first to discover this: B4.4 checks whether localhost filtering ever blocks us.
 
+### 6.1.2 delta — screen recording (+13 keys, measured 2026-12-11)
+
+The operator updated Studio **6.1.1 → 6.1.2** on 2026-12-11 (same day, silent). `de-DE.json`
+moves to **2702 keys: +13 over 6.1.1**, all 78 keys of 6.1.1 still present (78/78 re-measured).
+Every new key belongs to one feature: **Bildschirmaufnahme** (screen recording) on the player
+canvas.
+
+| Key | String (de-DE, 6.1.2) |
+|---|---|
+| `player.canvas.screen_record_start` | Aufnahme starten |
+| `player.canvas.screen_record_stop` | Aufnahme beenden |
+| `player.canvas.screen_record_exit` | Beenden |
+| `player.canvas.screen_record_cancel` | Abbrechen |
+| `player.canvas.screen_record_count_down.toggle` | Countdown-Schalter |
+| `panel.clip_detail.viewfinder.delete_screen_record` | Bildschirmaufnahme löschen |
+| `screen_record.preview.title` | Bildschirmaufnahme-Vorschau |
+| `screen_record.preview.tips` | Bildausschnitt speichern? |
+| `screen_record.preview.confirm` | Nur in der Timeline speichern |
+| `screen_record.preview.export` | Speichern und exportieren |
+| `screen_record.preview.rerecord` | Neu aufnehmen |
+| `screen_record.preview.cancel` | Verwerfen |
+| `screen_record.preview.content` | Direkt beenden – die Aufnahme wird verworfen und kann nicht gespeichert werden. |
+
+The flow is complete: start/stop/cancel/exit on the canvas, a countdown toggle, a delete action
+in the clip-detail viewfinder, and a **preview dialog** with five outcomes (save-to-timeline only,
+save-and-export, re-record, discard, plus the discard-on-exit warning). A recording is a first-class
+media object now — the preview dialog's "Nur in der Timeline speichern" means the recording lands
+as a timeline clip, not as a file export. For this server: the screen-record surface is GUI-only
+until a tool earns its place (YAGNI, same rule as B4.3).
+
 ### What the string map implies for this server
 
 - **B2** (watermark wrapper) gains three hard bounds from the dialog: text ≤ 15 chars, image
@@ -510,6 +541,9 @@ the first to discover this: B4.4 checks whether localhost filtering ever blocks 
 - **B4.4** (service warning) explains a new failure mode of the gRPC pair and gets a
   troubleshooting note.
 - F3 automation should read `auto_cut.selection.done_with_count` as its completion signal.
+- **6.1.2** adds screen recording (canvas start/stop/cancel/exit, countdown toggle, viewfinder
+  delete, five-way preview dialog). GUI-only until a tool earns its place — and the preview
+  dialog's "Nur in der Timeline speichern" makes a recording a timeline clip, not a file export.
 
 ---
 
