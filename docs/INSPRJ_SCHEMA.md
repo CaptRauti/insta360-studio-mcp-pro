@@ -68,7 +68,9 @@ The extension is the same for both eras, so the encoding is read from the conten
 ```
 
 `clip` is where the settings are. Measured inventory (`node research/insprj_inventory.mjs`) over 920
-clips; the reader groups the fields as follows (the file's own names are kept underneath).
+JSON clips (corpus: 1337 `.insprj` files = 920 JSON + 417 XML + 0 unknown; re-measured 2026-12-09
+on 6.1.1 — counts unchanged); the reader groups the fields as follows (the file's own names are
+kept underneath).
 
 ### Trim and frames
 

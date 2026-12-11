@@ -306,6 +306,213 @@ Official per-version "update log" is published in the Insta360 **Downloads cente
 
 ---
 
+## 22. The 6.1.1 UI-string surface (+78 keys, measured 2026-12-09)
+
+The installed build moved 6.0.9 → 6.0.10 → **6.1.1** on 2026-12-09 (both `install_type=silent`,
+launcher logs). Measuring `translations/de-DE.json` on 6.1.1 against the 6.0.9-era cache of
+2026-11-22 gives **2689 keys: +78 added, 0 removed**. The official changelog texts for 6.0.10 and
+6.1.1 were not retrievable (download page behind a JS/Cookie wall), so this string map **is** the
+feature list for the two versions. All 78 keys are grouped below — none is orphaned.
+(`en-US.json` on the same build carries 2726 keys.)
+
+### Watermark dialog — the B2 surface (9 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `edit_watermark_official_title` | Offizielles Wasserzeichen |
+| `edit_watermark_exclusive_title` | Exklusives Wasserzeichen |
+| `edit_watermark_custom_text_title` | Benutzerdefinierter Text |
+| `edit_watermark_custom_image_title` | Benutzerdefiniertes Bild |
+| `edit_watermark_save_button` | Effekt speichern |
+| `edit_watermark_custom_text_placeholder` | Bis zu 15 Zeichen eingeben |
+| `edit_watermark_custom_image_limit_toast` | Es können nur PNG- oder JPG-Bilder unter 1 MB ausgewählt werden |
+| `edit_watermark_save_limit_toast` | Maximale Anzahl gespeicherter Effekte erreicht |
+| `edit_watermark_content_missing_toast` | Benutzerdefiniertes Wasserzeichen vor dem Export konfigurieren |
+
+Bounds the dialog enforces, for the writer: custom text **≤ 15 characters**, custom image
+**PNG/JPG < 1 MB**, and a **save limit** on stored effects. Official/exclusive watermark branches
+exist alongside custom.
+
+### Split tracking/viewpoint data segments — the B4.1 key task (7 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `timeline.toolbar.split_tracking` | Tracking-Daten teilen |
+| `timeline.toolbar.split_viewpoint` | Ansichtsdaten teilen |
+| `timeline.tool.viewpoint_data_segment.split.description` | Teile das ausgewählte Ansichts-/Tracking-Datensegment an der Abspielposition in zwei Teile. |
+| `panel.clip_detail.viewfinder.split_tracking_data_segment` | Tracking-Daten teilen |
+| `panel.clip_detail.viewfinder.split_tracking_data_segment.description` | Teile das ausgewählte Tracking-Datensegment an der Abspielposition in zwei Teile. |
+| `panel.clip_detail.viewfinder.split_viewpoint_data_segment` | Ansichtsdaten teilen |
+| `panel.clip_detail.viewfinder.split_viewpoint_data_segment.description` | Teile das ausgewählte Ansichtsdatensegment an der Abspielposition in zwei Teile. |
+
+The split exists in **two places** (timeline toolbar and the clip-detail viewfinder panel) and
+splits at the **playhead position**. What the split writes into the `.insproj` is measured in
+B4.1 — the strings only prove the UI surface.
+
+### Batch edit (1 key)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `batch_edit_applying` | Wird gesammelt angewendet … |
+
+Multi-select → “applied collectively”: one progress state, no per-clip result strings.
+
+### Beat-sync rematch (1 key)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `template.rematch` | Beat-Sync |
+
+### Task-center save/backup — Speichern inkl. Löschen (11 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `task_center.backup` | Speichern |
+| `task_center.backup.saving` | Speichern... |
+| `task_center.backup.record` | Speicherverlauf |
+| `task_center.backup.empty.saving` | Es werden keine Dateien gespeichert |
+| `task_center.backup.empty.record` | Noch kein Speicherverlauf vorhanden |
+| `task_center.backup.delete.content` | Diese Speicheraufgabe und die bisher gespeicherten Dateien löschen? |
+| `task_center.backup.delete_record.content` | Diesen Datensatz und seine lokalen Dateien löschen? |
+| `task_center.backup.error.storage_insufficient` | Nicht genügend Speicherplatz am Speicherort |
+| `task_center.backup.error.device_disconnected` | Externes Gerät getrennt |
+| `task_center.backup.error.other` | Speichern fehlgeschlagen. Versuche es später erneut |
+| `task_center.backup.toast.all_finished` | Datei gespeichert. Sieh sie dir in Medienbibliothek > Lokale Medien an |
+
+Deleting a save task deletes **its files too** (two distinct confirms: task vs. record).
+Error taxonomy: storage, disconnected device, other.
+
+### Exit warning while background jobs run (8 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `incomplete_backup` | Speichervorgänge laufen im Hintergrund. Beenden und alle Aufgaben stoppen? |
+| `incomplete_local_backup` | Lokale Exporte und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_cloud_backup` | Cloud-Exporte und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_download_backup` | Downloads und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_local_cloud_backup` | Lokale Exporte, Cloud-Exporte und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_local_download_backup` | Lokale Exporte, Downloads und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_cloud_download_backup` | Cloud-Exporte, Downloads und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+| `incomplete_local_cloud_download_backup` | Lokale und Cloud-Exporte, Downloads und Speichervorgänge laufen. Beenden und alle Aufgaben stoppen? |
+
+A confirmation on exit whose wording depends on which job classes are active — Studio 6.1.1
+knows four background classes (local export, cloud export, download, save) and warns per
+combination. Relevant for our stop→edit→start rule: a scripted exit may now hit this dialog.
+
+### Save-to-local — menu, dialog, toasts (10 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `Save camera footage to local` | Kameramaterial lokal speichern |
+| `footage.menu.save_to_local` | Lokal speichern |
+| `footage.save_to_local.save_to` | Speichern unter: |
+| `footage.save_to_local.save` | Speichern |
+| `footage.save_to_local.toast.storage_insufficient` | Nicht genügend Speicherplatz. Gib etwas Speicherplatz frei |
+| `footage.save_to_local.toast.no_write_permission` | Keine Schreibberechtigung für diesen Ort. Wähle einen anderen Speicherort |
+| `footage.save_to_local.toast.already_saved` | Datei lokal gespeichert |
+| `footage.save_to_local.toast.added` | Speicheraufgabe zum Aufgaben-Center hinzugefügt |
+| `footage.save_to_local.toast.already_queued` | Die ausgewählten Dateien befinden sich bereits in der Warteschlange zum Speichern |
+| `footage.save_to_local.toast.source_missing` | Die ausgewählten Medien können nicht gelesen werden. Überprüfe die Geräteverbindung und … |
+
+Note the odd key `Save camera footage to local` — a literal English phrase used as the key,
+with the German value. Save-to-local queues a **task-center** job (`toast.added`), refuses
+duplicate queues (`toast.already_queued`), and checks readability of the source
+(`toast.source_missing`).
+
+### Cloud-download failure notices (3 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `footage.cloud.download.media_removed` | Die ausgewählte Datei wurde gelöscht oder in den Papierkorb verschoben und kann nicht … |
+| `footage.cloud.download.part_media_removed` | Einige Dateien wurden gelöscht oder in den Papierkorb verschoben. Die restlichen wurden … |
+| `footage.cloud.download.part_failed` | Für einige Dateien können keine Informationen abgerufen werden. Die übrigen wurden der … |
+
+Three failure shapes: single file removed, part removed, part without info — each with its own
+notice.
+
+### Relink dialog — the new full flow (21 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `footage.relink.entry` | Relink |
+| `footage.relink.title` | Medien verknüpfen |
+| `footage.relink.tips` | Die folgenden Mediendateien fehlen. Verknüpfe sie erneut |
+| `footage.relink.old_path` | Ursprünglicher Speicherort |
+| `footage.relink.link_media` | Medien verknüpfen |
+| `footage.relink.linked_count` | Medienelemente verknüpft |
+| `footage.relink.ignore_on_close` | Alle nicht verknüpften Medien werden nach dem Schließen ignoriert |
+| `footage.relink.panorama_photo` | 360°-Foto |
+| `footage.relink.panorama_video` | 360°-Video |
+| `footage.relink.normal_photo` | Normales Foto |
+| `footage.relink.normal_video` | Normales Video |
+| `footage.relink.bullet_time` | Bullet-Time |
+| `footage.relink.follow_mode` | Tracking-Video |
+| `footage.relink.free_frame` | Freies Seitenverhältnis |
+| `footage.relink.photo_group` | Fotogruppe |
+| `footage.relink.unknown_type` | Unbekannt |
+| `footage.relink.toast_success` | Verknüpft |
+| `footage.relink.toast_info_missing` | Fehlende Informationen |
+| `footage.relink.toast_failed_others` | Teilweise verknüpft |
+| `footage.relink.toast_failed` | Verknüpfung fehlgeschlagen |
+| `footage.relink.toast_group_info_missing` | Die zugehörige .insp/.jpg-Datei fehlt bei der DNG-Datei, daher konnte sie nicht verknüpft werden |
+
+Nine media types the relink dialog distinguishes (incl. `photo_group` and `unknown_type`),
+four toast outcomes, and the DNG-pair rule: a DNG whose `.insp`/`.jpg` companion is missing
+cannot be relinked (`toast_group_info_missing`).
+
+### Leica portrait shooting mode (1 key)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `footage.shooting_mode.soft_portrait.title` | Leica Porträt |
+
+A camera-side shooting mode surfaced in Studio's footage list — media provenance, not an edit
+operation.
+
+### Auto-cut completion (2 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `auto_cut.selection.done` | Fertig |
+| `auto_cut.selection.done_with_count` | Fertig (%1) |
+
+The F3 (Auto Edit) completion state now reports a **count** — relevant when automating F3.
+
+### Bottom-stitching optimisation — export setting (1 key)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `export.setting.bottom_stitching_optimize` | Optimierung der unteren Naht |
+
+Already operable through `studio_ui_export_set` (measured since 6.0.9, C4) — the string only
+confirms the 6.1.1 label.
+
+### Local service unavailable — the AdGuard/localhost warning (3 keys)
+
+| Key | String (de-DE, 6.1.1) |
+|---|---|
+| `service.local_unavailable.title` | Lokaler Dienst nicht verfügbar |
+| `service.local_unavailable.content` | Export- und Vorschaubilddienste sind vorübergehend nicht verfügbar! Studio kann keine Vorschau… |
+| `service.local_unavailable.action` | Lösung anzeigen |
+
+Studio 6.1.1 now warns when its **local helper services** (exporter/thumbnail, the gRPC pair our
+server also talks to) are unreachable — with an AdGuard/localhost hint. Our gRPC path must not be
+the first to discover this: B4.4 checks whether localhost filtering ever blocks us.
+
+### What the string map implies for this server
+
+- **B2** (watermark wrapper) gains three hard bounds from the dialog: text ≤ 15 chars, image
+  PNG/JPG < 1 MB, a save limit on stored effects.
+- **B4.1** (split segments) has a two-place UI (timeline toolbar + clip-detail viewfinder) that
+  splits at the playhead; the data side is what B4.1 measures.
+- **B4.3** flows (batch edit, task-center save, save-to-local, rematch) are now mapped key by
+  key; each gets a documented GUI pass, new tools only on recurring need (YAGNI).
+- **B4.4** (service warning) explains a new failure mode of the gRPC pair and gets a
+  troubleshooting note.
+- F3 automation should read `auto_cut.selection.done_with_count` as its completion signal.
+
+---
+
 ## Explicit gaps / unverified items
 
 1. **Default keyboard key bindings** — the action list is known (from `en-US.json`), but the actual default key combinations are not published in the manual or any readable local file.
