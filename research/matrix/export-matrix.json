@@ -1,5 +1,5 @@
 {
- "collected_at": "2026-11-26T19:45:04.962Z",
+ "collected_at": "2026-12-12T07:18:04.290Z",
  "project": "LamspringeKlon (2:1 3600 Panorama, 60fps)",
  "inventory": {
   "Auflösung": {
@@ -178,7 +178,7 @@
    "unmeasured_reason": null
   }
  ],
- "option_effects": [
+ "option_effects_pass1": [
   {
    "control": "Exportmodus",
    "ok": true,
@@ -198,8 +198,7 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     },
     {
      "option": "Mehrere Segmente",
@@ -215,8 +214,7 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     }
    ]
   },
@@ -239,8 +237,7 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     },
     {
      "option": "5.7K - 5760 x 2880",
@@ -256,8 +253,7 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     },
     {
      "option": "8K - 7680 x 3840",
@@ -273,8 +269,7 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     },
     {
      "option": "Benutzerdefiniert",
@@ -290,46 +285,896 @@
       "Bitrate": "Benutzerdefiniert",
       "Kodierung": "h264",
       "Farbraum": "Rec.709 8bit"
-     },
-     "readError": null
+     }
     }
    ]
   },
   {
    "control": "Rahmen",
-   "options": [],
    "ok": false,
-   "error": "list box for \"Rahmen\" did not open in 4 clicks"
+   "error": "list box for \"Rahmen\" did not open in 4 clicks",
+   "options": []
   },
   {
    "control": "Bitrate",
-   "options": [],
    "ok": false,
-   "error": "list box for \"Bitrate\" did not open in 4 clicks"
+   "error": "list box for \"Bitrate\" did not open in 4 clicks",
+   "options": []
   },
   {
    "control": "Kodierung",
-   "options": [],
    "ok": false,
-   "error": "list box for \"Kodierung\" did not open in 4 clicks"
+   "error": "list box for \"Kodierung\" did not open in 4 clicks",
+   "options": []
   },
   {
    "control": "Farbraum",
-   "options": [],
    "ok": false,
-   "error": "list box for \"Farbraum\" did not open in 4 clicks"
+   "error": "list box for \"Farbraum\" did not open in 4 clicks",
+   "options": []
   }
  ],
+ "option_effects_pass2": [
+  {
+   "control": "Kodierung",
+   "ok": true,
+   "before": "h264",
+   "options": [
+    {
+     "option": "H.264",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h264",
+      "Farbraum": "Rec.709 8bit"
+     }
+    },
+    {
+     "option": "H.265",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 8bit"
+     }
+    },
+    {
+     "option": "ProRes 422",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mov",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Kodierung": "ProRes",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "ProRes 422LT",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mov",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Kodierung": "ProRes",
+      "Farbraum": "Rec.709 IObit"
+     }
+    }
+   ]
+  },
+  {
+   "control": "Farbraum",
+   "ok": true,
+   "before": "Rec.709 IObit",
+   "options": [
+    {
+     "option": "Rec.709 8bit",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 8bit"
+     }
+    },
+    {
+     "option": "Rec.709 IObit",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    }
+   ]
+  },
+  {
+   "control": "Bitrate",
+   "ok": true,
+   "before": "Benutzerdefiniert",
+   "options": [
+    {
+     "option": "Empfohlen",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Empfohlen",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "Benutzerdefiniert",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    }
+   ]
+  },
+  {
+   "control": "Rahmen",
+   "ok": true,
+   "before": "Die Bildrate des Projekts anpassen",
+   "options": [
+    {
+     "option": "Die Bildrate des Projekts anpassen - 6000",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Rahmen": "Die Bildrate des Projekts anpassen",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "24.00",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "25.00",
+     "ok": false,
+     "err": "control \"Rahmen\" not found",
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "29.97",
+     "ok": false,
+     "err": "control \"Rahmen\" not found",
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "30.00",
+     "ok": false,
+     "err": "control \"Rahmen\" not found",
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "50.00",
+     "ok": false,
+     "err": "control \"Rahmen\" not found",
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "59.94",
+     "ok": false,
+     "err": "control \"Rahmen\" not found",
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    }
+   ]
+  },
+  {
+   "control": "Auflösung",
+   "ok": true,
+   "before": "4K -4320 x 2160",
+   "options": [
+    {
+     "option": "— x 2160",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "4K -4320 x 2160",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "5.7K - 5760 x 2880",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "5.7K - 5760 x 2880",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "8K - 7680 x 3840",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "8K - 7680 x 3840",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    },
+    {
+     "option": "Benutzerdefiniert",
+     "ok": true,
+     "err": null,
+     "after": {
+      "Dateiname": "LamspringeKlon.mp4",
+      "Pfad": "C:/Users/stefa/Desktop",
+      "Exportmodus": "Einzelnes Segment",
+      "Voreinstellung": "Benutzerdefiniert @",
+      "Auflösung": "Benutzerdefiniert",
+      "Bitrate": "Benutzerdefiniert",
+      "Kodierung": "h265",
+      "Farbraum": "Rec.709 IObit"
+     }
+    }
+   ]
+  }
+ ],
+ "dialog_persistence": {
+  "file": "C:\\Users\\stefa\\AppData\\Local\\Insta360\\Insta360 Studio\\nle\\video_export_preset_model.json",
+  "opening": {
+   "Dateiname": "VID 20260917 192757 OO O",
+   "Pfad": "C:/Users/stefa/Desktop",
+   "Voreinstellung": "Benutzerdefiniert",
+   "Auflösung": "Benutzerdefiniert",
+   "Rahmen": "25.00",
+   "Bitrate": "Benutzerdefiniert",
+   "Kodierung": "h265",
+   "Farbraum": "Rec.709 8bit"
+  },
+  "finished": "2026-11-26T23:13:49.853Z",
+  "controls": [
+   {
+    "control": "Kodierung",
+    "options": [
+     "H.264",
+     "H.265",
+     "ProRes 422",
+     "ProRes 422LT"
+    ],
+    "baseline": {
+     "current_presets": {
+      "1": "Custom",
+      "3": "Custom",
+      "4": "Custom"
+     },
+     "custom_presets": {
+      "0": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "1": {
+       "bitrate": 88,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 1,
+       "fpsType": 3,
+       "resolutionShortSide": 1072,
+       "resolutionType": 0
+      },
+      "2": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "3": {
+       "bitrate": 25,
+       "bitrateType": 1,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 1080,
+       "resolutionType": 2
+      },
+      "4": {
+       "bitrate": 91,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 5,
+       "resolutionShortSide": 1920,
+       "resolutionType": 0
+      }
+     },
+     "user_presets": []
+    },
+    "picks": [
+     {
+      "option": "H.264",
+      "pickOk": true,
+      "readback": "h264",
+      "persisted": [
+       "custom_presets.1.encodeFormat: 1 -> 0"
+      ]
+     },
+     {
+      "option": "H.265",
+      "pickOk": true,
+      "readback": "h265",
+      "persisted": []
+     },
+     {
+      "option": "ProRes 422",
+      "pickOk": true,
+      "readback": "ProRes",
+      "persisted": [
+       "custom_presets.1.colorSetting: 2 -> 3",
+       "custom_presets.1.encodeFormat: 1 -> 2"
+      ]
+     },
+     {
+      "option": "ProRes 422LT",
+      "pickOk": true,
+      "readback": "ProRes 422LT",
+      "persisted": [
+       "custom_presets.1.colorSetting: 2 -> 3",
+       "custom_presets.1.encodeFormat: 1 -> 3"
+      ]
+     }
+    ]
+   },
+   {
+    "control": "Farbraum",
+    "options": [
+     "Rec.709 8bit",
+     "Rec.709 IObit"
+    ],
+    "baseline": {
+     "current_presets": {
+      "1": "Custom",
+      "3": "Custom",
+      "4": "Custom"
+     },
+     "custom_presets": {
+      "0": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "1": {
+       "bitrate": 88,
+       "bitrateType": 0,
+       "colorSetting": 3,
+       "encodeFormat": 3,
+       "fpsType": 3,
+       "resolutionShortSide": 1072,
+       "resolutionType": 0
+      },
+      "2": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "3": {
+       "bitrate": 25,
+       "bitrateType": 1,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 1080,
+       "resolutionType": 2
+      },
+      "4": {
+       "bitrate": 91,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 5,
+       "resolutionShortSide": 1920,
+       "resolutionType": 0
+      }
+     },
+     "user_presets": []
+    },
+    "picks": [
+     {
+      "option": "Rec.709 8bit",
+      "pickOk": true,
+      "readback": "Rec.709 8bit",
+      "persisted": [
+       "custom_presets.1.colorSetting: 3 -> 2",
+       "custom_presets.1.encodeFormat: 3 -> 1"
+      ]
+     },
+     {
+      "option": "Rec.709 IObit",
+      "pickOk": true,
+      "readback": "Rec.709 IObit",
+      "persisted": [
+       "custom_presets.1.encodeFormat: 3 -> 1"
+      ]
+     }
+    ]
+   },
+   {
+    "control": "Bitrate",
+    "options": [
+     "Empfohlen",
+     "Original",
+     "Benutzerdefiniert"
+    ],
+    "baseline": {
+     "current_presets": {
+      "1": "Custom",
+      "3": "Custom",
+      "4": "Custom"
+     },
+     "custom_presets": {
+      "0": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "1": {
+       "bitrate": 88,
+       "bitrateType": 0,
+       "colorSetting": 3,
+       "encodeFormat": 1,
+       "fpsType": 3,
+       "resolutionShortSide": 1072,
+       "resolutionType": 0
+      },
+      "2": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "3": {
+       "bitrate": 25,
+       "bitrateType": 1,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 1080,
+       "resolutionType": 2
+      },
+      "4": {
+       "bitrate": 91,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 5,
+       "resolutionShortSide": 1920,
+       "resolutionType": 0
+      }
+     },
+     "user_presets": []
+    },
+    "picks": [
+     {
+      "option": "Empfohlen",
+      "pickOk": true,
+      "readback": "Empfohlen",
+      "persisted": [
+       "custom_presets.1.bitrate: 88 -> 10",
+       "custom_presets.1.bitrateType: 0 -> 1"
+      ]
+     },
+     {
+      "option": "Original",
+      "pickOk": true,
+      "readback": "Original",
+      "persisted": [
+       "custom_presets.1.bitrate: 88 -> 179",
+       "custom_presets.1.bitrateType: 0 -> 2"
+      ]
+     },
+     {
+      "option": "Benutzerdefiniert",
+      "pickOk": true,
+      "readback": "Benutzerdefiniert",
+      "persisted": [
+       "custom_presets.1.bitrate: 88 -> 179"
+      ]
+     }
+    ]
+   },
+   {
+    "control": "Rahmen",
+    "options": [
+     "Quellbild-Framerate übernehmen - 50.00",
+     "25.00",
+     "50.00"
+    ],
+    "baseline": {
+     "current_presets": {
+      "1": "Custom",
+      "3": "Custom",
+      "4": "Custom"
+     },
+     "custom_presets": {
+      "0": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "1": {
+       "bitrate": 179,
+       "bitrateType": 0,
+       "colorSetting": 3,
+       "encodeFormat": 1,
+       "fpsType": 3,
+       "resolutionShortSide": 1072,
+       "resolutionType": 0
+      },
+      "2": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "3": {
+       "bitrate": 25,
+       "bitrateType": 1,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 1080,
+       "resolutionType": 2
+      },
+      "4": {
+       "bitrate": 91,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 5,
+       "resolutionShortSide": 1920,
+       "resolutionType": 0
+      }
+     },
+     "user_presets": []
+    },
+    "picks": [
+     {
+      "option": "Quellbild-Framerate übernehmen - 50.00",
+      "pickOk": true,
+      "readback": "Quellbild-Framerate übernehmen",
+      "persisted": [
+       "custom_presets.1.fpsType: 3 -> 0"
+      ]
+     },
+     {
+      "option": "25.00",
+      "pickOk": true,
+      "readback": "25.00",
+      "persisted": []
+     },
+     {
+      "option": "50.00",
+      "pickOk": true,
+      "readback": "50.00",
+      "persisted": [
+       "custom_presets.1.fpsType: 3 -> 7"
+      ]
+     }
+    ]
+   },
+   {
+    "control": "Auflösung",
+    "options": [
+     "1080P - 1080 x 1920",
+     "2K - 1440 x 2560",
+     "4K - 2160 x 3840",
+     "Benutzerdefiniert"
+    ],
+    "baseline": {
+     "current_presets": {
+      "1": "Custom",
+      "3": "Custom",
+      "4": "Custom"
+     },
+     "custom_presets": {
+      "0": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "1": {
+       "bitrate": 179,
+       "bitrateType": 0,
+       "colorSetting": 3,
+       "encodeFormat": 1,
+       "fpsType": 7,
+       "resolutionShortSide": 1072,
+       "resolutionType": 0
+      },
+      "2": {
+       "bitrate": 0,
+       "bitrateType": 0,
+       "colorSetting": 0,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 0,
+       "resolutionType": 0
+      },
+      "3": {
+       "bitrate": 25,
+       "bitrateType": 1,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 0,
+       "resolutionShortSide": 1080,
+       "resolutionType": 2
+      },
+      "4": {
+       "bitrate": 91,
+       "bitrateType": 0,
+       "colorSetting": 2,
+       "encodeFormat": 0,
+       "fpsType": 5,
+       "resolutionShortSide": 1920,
+       "resolutionType": 0
+      }
+     },
+     "user_presets": []
+    },
+    "picks": [
+     {
+      "option": "1080P - 1080 x 1920",
+      "pickOk": true,
+      "readback": "1080P - 1080 x 1920",
+      "persisted": [
+       "custom_presets.1.resolutionShortSide: 1072 -> 1080",
+       "custom_presets.1.resolutionType: 0 -> 2"
+      ]
+     },
+     {
+      "option": "2K - 1440 x 2560",
+      "pickOk": true,
+      "readback": "2K - 1440 x 2560",
+      "persisted": [
+       "custom_presets.1.resolutionShortSide: 1072 -> 1440",
+       "custom_presets.1.resolutionType: 0 -> 3"
+      ]
+     },
+     {
+      "option": "4K - 2160 x 3840",
+      "pickOk": true,
+      "readback": "4K - 2160 x 3840",
+      "persisted": [
+       "custom_presets.1.resolutionShortSide: 1072 -> 2160",
+       "custom_presets.1.resolutionType: 0 -> 4"
+      ]
+     },
+     {
+      "option": "Benutzerdefiniert",
+      "pickOk": true,
+      "readback": "Benutzerdefiniert",
+      "persisted": [
+       "custom_presets.1.resolutionShortSide: 1072 -> 2160"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "rahmen_retry": {
+  "resetOk": true,
+  "attempts": [
+   {
+    "want": "Die Bildrate des Projekts anpassen",
+    "ok": true,
+    "tries": 1,
+    "firstErr": null
+   },
+   {
+    "want": "24.00",
+    "ok": true,
+    "tries": 1,
+    "firstErr": null
+   },
+   {
+    "want": "25.00",
+    "ok": false,
+    "tries": 2,
+    "firstErr": "control \"Rahmen\" not found"
+   },
+   {
+    "want": "29.97",
+    "ok": false,
+    "tries": 2,
+    "firstErr": "control \"Rahmen\" not found"
+   },
+   {
+    "want": "30.00",
+    "ok": false,
+    "tries": 2,
+    "firstErr": "control \"Rahmen\" not found"
+   },
+   {
+    "want": "50.00",
+    "ok": false,
+    "tries": 2,
+    "firstErr": "control \"Rahmen\" not found"
+   },
+   {
+    "want": "59.94",
+    "ok": false,
+    "tries": 2,
+    "firstErr": "control \"Rahmen\" not found"
+   }
+  ]
+ },
  "ocr_traps": {
   "Rec.709 IObit": "Rec.709 10bit",
   "Die Bildrate des Projekts anpassen - 6000": "… - 60.00",
   "V Empfohlen": "✓ Empfohlen (tick glyph read as V)",
-  "Exportmod": "Exportmodus (label truncated by the column width)"
+  "Exportmod": "Exportmodus (label truncated by the column width)",
+  "Quellauflösung überneh.„": "Quellauflösung übernehmen (row truncated by the column width)"
  },
  "residual": [
-  "Auflösung 5.7K / 8K: option list measured, effect not — the panel stopped accepting input after the 4K selection (see notes/*)",
-  "Rahmen individual values (24/25/29.97/30/50/59.94): list measured, per-value effect not",
-  "Bitrate 'Empfohlen' vs 'Benutzerdefiniert': list measured; the custom Mb/s field was not read",
-  "Kodierung H.265 / ProRes: list measured, effect on Farbraum/Bitrate not"
+  "Bitrate 'Empfohlen' vs 'Original' vs 'Benutzerdefiniert': the Mb/s field itself was never read; the persisted `bitrate` values (10 / 179 / 179) are the preset-model numbers, not the on-screen field.",
+  "Rahmen per-value effect is only measured in the states the panel accepted: 24.00 in pass 2, 25.00 and 50.00 in the persistence run. 29.97 / 30.00 / 59.94 were never selected — every try ended with `control \"Rahmen\" not found`.",
+  "Kodierung ProRes vs ProRes 422LT: both read back as `ProRes` and both force Farbraum→10bit + a .mov name; the panel does not distinguish them, so the split lives only in `encodeFormat` (2 vs 3) in the preset model.",
+  "Quellauflösung übernehmen as a Voreinstellung was never selectable by name ('no option matching …'); the panel offers it only as a Rahmen value (`Quellauflösung überneh.„`)."
  ]
 }
