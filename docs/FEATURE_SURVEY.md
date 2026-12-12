@@ -334,6 +334,28 @@ Bounds the dialog enforces, for the writer: custom text **≤ 15 characters**, c
 **PNG/JPG < 1 MB**, and a **save limit** on stored effects. Official/exclusive watermark branches
 exist alongside custom.
 
+### Watermark dialog — measured panel layout (2026-12-12, mcpKey, Studio 6.1.2)
+
+Live `Wasserzeichen` tab, read with the tool's own OCR (window-relative coordinates, so they survive
+a window move). Rows top → bottom:
+
+| Row | Control | State read |
+|---|---|---|
+| `Offizielles Wasser…` (≈ y126) | combobox (caret) | *Offizielles Wasserzeichen* is the selected branch |
+| `360 Wasserzeichen` (≈ y186) | combobox (caret) | second branch |
+| `Insta360` (≈ y266) | value | official branch's logo choice |
+| `Deckkraft` (≈ y326) | slider | opacity |
+| `Position des Wass.…` / `Unten mittig` (≈ y376) | combobox / value | position = bottom-centre |
+| `Auf das gesamte Projekt anwenden` (≈ y561) | checkbox | project-wide toggle |
+
+So the official branch expands in place to `Insta360` (logo) + `Deckkraft` (opacity) + `Position`; the
+custom branches (`Benutzerdefinierter Text`, `Benutzerdefiniertes Bild`) are options *inside* the two
+comboboxes, not separate rows. **Open at this writing:** the combobox option lists were not read and the
+custom branch was not entered — clicking the row label alone does not open the popup (the caret is a
+separate hit target). The GUI round-trip still needs a Studio stop (Studio holds the file in memory and
+rewrites it on exit), which is a setup intervention to agree first. The data side is complete:
+`research/watermark_scan.mjs` → `watermark_scan.json`.
+
 ### Split tracking/viewpoint data segments — the B4.1 key task (7 keys)
 
 | Key | String (de-DE, 6.1.1) |
