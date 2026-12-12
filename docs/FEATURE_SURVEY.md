@@ -334,27 +334,34 @@ Bounds the dialog enforces, for the writer: custom text **≤ 15 characters**, c
 **PNG/JPG < 1 MB**, and a **save limit** on stored effects. Official/exclusive watermark branches
 exist alongside custom.
 
-### Watermark dialog — measured panel layout (2026-12-12, mcpKey, Studio 6.1.2)
+### Watermark dialog — the rows on the live panel (2026-12-12, mcpKey, Studio 6.1.2)
 
-Live `Wasserzeichen` tab, read with the tool's own OCR (window-relative coordinates, so they survive
-a window move). Rows top → bottom:
+Rows top → bottom, read from the window's own screenshot plus `studio_ui_ocr` (which confirms the same
+set twice from two separate sessions). No per-row coordinates are claimed — the vision readouts I had
+when this section was first written named different labels per row, so their coordinates are not
+trustworthy and were removed.
 
 | Row | Control | State read |
 |---|---|---|
-| `Offizielles Wasser…` (≈ y126) | combobox (caret) | *Offizielles Wasserzeichen* is the selected branch |
-| `360 Wasserzeichen` (≈ y186) | combobox (caret) | second branch |
-| `Insta360` (≈ y266) | value | official branch's logo choice |
-| `Deckkraft` (≈ y326) | slider | opacity |
-| `Position des Wass.…` / `Unten mittig` (≈ y376) | combobox / value | position = bottom-centre |
-| `Auf das gesamte Projekt anwenden` (≈ y561) | checkbox | project-wide toggle |
+| `Wasserzeichen` | panel header, close X | active tab |
+| `Offizielles Wasser…` | combobox (caret `•`) | toggle **ON**; opening it shows a **2-column × 3-row template grid**, the top-left entry highlighted |
+| `360 Wasserzeichen` | combobox (caret `•`) | toggle **OFF**; its option list was **not read** — popup never opened |
+| `Deckkraft` | slider | **100** |
+| `Position des Wass…` | dropdown | `Unten mittig` |
+| `Auf das gesamte Projekt anwenden` | checkbox | checked |
 
-So the official branch expands in place to `Insta360` (logo) + `Deckkraft` (opacity) + `Position`; the
-custom branches (`Benutzerdefinierter Text`, `Benutzerdefiniertes Bild`) are options *inside* the two
-comboboxes, not separate rows. **Open at this writing:** the combobox option lists were not read and the
-custom branch was not entered — clicking the row label alone does not open the popup (the caret is a
-separate hit target). The GUI round-trip still needs a Studio stop (Studio holds the file in memory and
-rewrites it on exit), which is a setup intervention to agree first. The data side is complete:
-`research/watermark_scan.mjs` → `watermark_scan.json`.
+The template grid's labels were not reliably read: two vision passes over two different screenshots
+returned different readings for the same slots (`Insta360 X6` recurring, sub-labels read variously as
+`Adaptive Tone` / `AufaktivZone`, `105` / `Travel`, `2020-04-13 14:26` / `2024-04-13 14:26`), and the
+bottom-right slot is a `+`. The `+` is the entry point for the custom branches
+(`Benutzerdefinierter Text`, `Benutzerdefiniertes Bild`): they are **not** options inside the comboboxes,
+and the `+` has not been opened, so the custom branch's text field, its char limit, and the file picker are
+still unmeasured. `Effekt speichern` was never located on this panel.
+
+**Blocked at this writing:** the Studio window is minimised, and `studio_ui_ocr` refuses to capture a
+minimised window (quiet mode does not restore it). Restoring the window is the operator's call.
+The GUI round-trip also needs a Studio stop (Studio holds the file in memory and rewrites it on exit).
+The data side is complete: `research/watermark_scan.mjs` → `watermark_scan.json`.
 
 ### Split tracking/viewpoint data segments — the B4.1 key task (7 keys)
 
