@@ -288,7 +288,9 @@ Luna Ultra, Luna Pro, ONE X, X2, X3, X4, **X4 Air**, X5, **X6**, Ace, Ace Pro, A
 - **v6.0.2** — X6 10-bit (Rec.709 10-bit) Color Space export option.
 - **v6.0.4** — list view with names/dates, in-place rename, copy/paste clip attributes (reddit, secondary).
 - **v6.0.7** — Project-page stickers + multiple text/sticker tracks, original-resolution 360 snapshot export, X6 Slow-Motion mode, better 10-bit/Dolby preview, export queue restored (reddit, secondary).
-- **Installed build: 6.0.9** (`configure.ini`).
+- **Installed build: 6.1.2** (`configure.ini`, `[General] current_version=6.1.2`, read fresh 2026-12-12).
+  It read 6.0.9 when this section was written — the install moved, so the 6.1.1/6.1.2 string surface below is
+  measured on the machine, not imported from release notes.
 
 Official per-version "update log" is published in the Insta360 **Downloads center** rather than a static page; the X6 manual states these logs are obtained there (`onlinemanual.insta360.com/x6/.../checking-for-the-latest-firmware-and-client-version-numbers`). I could not retrieve a machine-readable official changelog from that JS-driven page in this environment.
 

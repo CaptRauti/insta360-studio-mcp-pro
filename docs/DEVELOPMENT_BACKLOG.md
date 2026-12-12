@@ -1,7 +1,7 @@
 # Development backlog — what Studio can do that this server cannot (yet)
 
 Built 2026-11-24 from the official online manual (every row cites its page), `docs/FEATURE_SURVEY.md`, and the
-measured behaviour of the 45 tools. Coverage legend: **✓** covered · **◐** partial / read-only · **✗** missing.
+measured behaviour of the 52 tools (registry count read fresh from `src/server.mjs`, 2026-12-12). Coverage legend: **✓** covered · **◐** partial / read-only · **✗** missing.
 
 Base URL for all manual links: `https://onlinemanual.insta360.com/studio/en-us/`
 
